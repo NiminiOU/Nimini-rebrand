@@ -15,7 +15,7 @@
 get_header();
 ?>
 
-	<section id="primary">
+	<section id="primary" class="bg-white dark:bg-must">
 		<main id="main">
 
 		<?php

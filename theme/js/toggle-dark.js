@@ -8,8 +8,6 @@ function toggleDarkMode() {
         html.classList.remove('dark');
         localStorage.theme = 'light';
         toggleSwitch.classList.remove('dark:translate-x-16');
-        toggleSwitch.classList.remove('border-must');
-        toggleSwitch.classList.add('border-valge');
         sunIcon.style.display = 'block'; // Show sun icon
         moonIcon.style.display = 'none';  // Hide moon icon
     } else {
@@ -27,4 +25,10 @@ function toggleDarkMode() {
   } else {
     document.documentElement.classList.remove('dark');
   }
+  
+  // Initially hide the moon icon by default
+  document.addEventListener("DOMContentLoaded", function() {
+    const moonIcon = document.getElementById('moonIcon');
+    moonIcon.style.display = 'none';
+  });
   
