@@ -1,0 +1,15 @@
+/* Extra styles sheet for Nimini Custom Theme */
+
+.menu-block {
+    display: flex;
+    flex-direction: row;
+}
+
+.sunicon {
+    margin-left: 6px;
+}
+
+
+.dark #moonIcon { 
+    display: block !important; 
+}

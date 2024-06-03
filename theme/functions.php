@@ -121,6 +121,12 @@ if ( ! function_exists( 'nimini_custom_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'nimini_custom_setup' );
 
+// Enqueue extra css File //
+function enqueue_extra_styles() {
+    wp_enqueue_style( 'extra-style', get_template_directory_uri() . '/css/extra-styles.css', array(), filemtime( get_template_directory() . '/css/extra-styles.css' ), 'all' );
+}
+add_action( 'wp_enqueue_scripts', 'enqueue_extra_styles' );
+
 /**
  * Register widget area.
  *
@@ -217,7 +223,6 @@ require get_template_directory() . '/inc/template-functions.php';
 * Customizer additions.
 */
 require get_template_directory() .'/inc/customizer.php';
-
 
 // Adding Dashicons in WordPress Front-end
 /********************************************************/
