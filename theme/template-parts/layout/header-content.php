@@ -34,7 +34,7 @@
                 )
             );
             ?>
-			<button class="text-lg bg-primary text-background font-normal px-6 py-2 rounded-3xl hover:bg-must">
+			<button class="text-lg bg-primary text-background font-normal px-6 py-2.5 rounded-3xl hover:bg-must">
                 Võta ühendust!
             </button>
             <!-- Dark mode toggle button -->
