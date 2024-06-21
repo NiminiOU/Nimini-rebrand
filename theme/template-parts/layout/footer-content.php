@@ -9,11 +9,11 @@
 
 ?>
 
-<footer class="bg-primary px-16" id="colophon">
+<footer class="bg-secondary px-16" id="colophon">
 	<div class="py-14">
-		<h2 class="text-valge text-semibold text-left text-5xl dark:text-must">Soovid meiega koostööd teha? <span class="underline decoration-2 underline-offset-8">Võta meiega ühendust ja Sa ei kahetse!</span></h2>
+		<h2 class="text-valge text-semibold text-left text-2xl md:text-5xl lg:text-7xl dark:text-must">Soovid meiega koostööd teha? <a href="#"><span class="underline decoration-2 underline-offset-8">Võta meiega ühendust ja Sa ei kahetse!</span></a></h2>
 	</div>
-	<div class="border-bottom border-2 rounded-sm border-background"></div>
+	<div class="border-bottom border-2 rounded-sm border-background dark:border-must"></div>
 	
 	<div class="flex flex-row justify-around text-background py-12 dark:text-must">
 		<div class="">
@@ -55,8 +55,8 @@
 		<!-- Footer bottom copyright etc -->
 		<div></div>
 		<div class="">
-			<h2 class="font-bold text-xl">Smaily liitu uudiskirjaga!</h2>
-			<input class="rounded-full py-2 px-6 mt-3 border border-background bg-transparent" type="text">
+			<h2 class="font-bold text-xl dark:text-must">Liitu uudiskirjaga!</h2>
+			<input class="rounded-full py-2 px-6 mt-3 border border-background bg-transparent dark:text-must dark:border-must" type="text" placeholder="Sinu e-mail">
 		</div>
 		<div class="">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center justify-around w-[210px] dark:hidden">

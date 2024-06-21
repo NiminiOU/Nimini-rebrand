@@ -121,6 +121,9 @@ if ( ! function_exists( 'nimini_custom_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'nimini_custom_setup' );
 
+// Three js support 
+
+
 // Enqueue extra css File //
 function enqueue_extra_styles() {
     wp_enqueue_style( 'extra-style', get_template_directory_uri() . '/css/extra-styles.css', array(), filemtime( get_template_directory() . '/css/extra-styles.css' ), 'all' );

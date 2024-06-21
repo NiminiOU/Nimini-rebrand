@@ -11,7 +11,7 @@ get_header();
 ?>
 
 	<section id="primary">
-		<main id="main">
+		<main id="main" class="grid grid-cols-2 gap-4">
 
 		<?php if ( have_posts() ) : ?>
 

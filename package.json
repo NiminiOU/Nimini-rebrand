@@ -53,5 +53,10 @@
 		"zip": "node node_scripts/zip.js nimini-custom",
 		"bundle": "run-s production zip"
 	},
-	"prettier": "@wordpress/prettier-config"
+	"prettier": "@wordpress/prettier-config",
+	"dependencies": {
+		"draco3d": "^1.5.7",
+		"three": "^0.165.0",
+		"three-stdlib": "^2.30.3"
+	}
 }

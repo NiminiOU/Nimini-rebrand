@@ -9,7 +9,7 @@
 
 ?>
 
-<header id="masthead">
+<header id="masthead" class="bg-transparent">
 
 	<nav id="site-navigation" class="flex flex-row justify-between items-center py-10 shadow-md bg-transparent px-16" aria-label="<?php esc_attr_e( 'Main Navigation', 'nimini-custom' ); ?>">
 		<!-- Logo -->
