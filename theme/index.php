@@ -17,7 +17,7 @@ get_header();
 
 <section id="primary bg-background">
 			<header class="py-16 mb-3 mx-16">
-            	<h1 class="font-serif text-3xl md:text-6xl text-center text-secondary font-bold">Blogi</h1>
+            	<h1 class="font-serif text-3xl md:text-5xl text-center text-secondary font-bold">Blogi</h1>
             </header><!-- .entry-header -->
 		<main class="grid grid-cols-auto gap-2 place-items-center mx-16 pb-10 md:grid-cols-2 md:gap-16">
 			

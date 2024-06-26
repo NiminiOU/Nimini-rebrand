@@ -9,9 +9,9 @@
 
 ?>
 
-<footer class="bg-secondary px-16" id="colophon">
+<footer class="bg-secondary px-32" id="colophon">
 	<div class="py-14">
-		<h2 class="text-valge text-semibold text-left text-2xl md:text-5xl lg:text-7xl dark:text-must">Soovid meiega koostööd teha? <a href="#"><span class="underline decoration-2 underline-offset-8">Võta meiega ühendust ja Sa ei kahetse!</span></a></h2>
+		<h2 class="text-valge text-semibold text-left text-xl md:text-2xl lg:text-5xl dark:text-must">Soovid meiega koostööd teha? <a href="#"><span class="underline decoration-2 underline-offset-8">Võta meiega ühendust ja Sa ei kahetse!</span></a></h2>
 	</div>
 	<div class="border-bottom border-2 rounded-sm border-background dark:border-must"></div>
 	

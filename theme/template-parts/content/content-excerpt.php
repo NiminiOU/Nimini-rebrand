@@ -14,7 +14,7 @@
 	
 
 	<div class="something">
-		<div class="flex flex-col justify-center items-center font-serif text-must text-center pb-10 dark:text-pwhite">
+		<div class="flex flex-col justify-center items-center font-serif text-must text-center pb-10 dark:text-background">
 			<?php nimini_custom_post_thumbnail(); ?>
 			<header class="entry-header">
 			<?php

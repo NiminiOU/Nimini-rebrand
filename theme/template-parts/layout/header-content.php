@@ -28,7 +28,7 @@
                     'theme_location' => 'menu-1',
                     'menu_id'        => 'nimini-menu-items',
                     'container_class' => 'menu-block',
-					'menu_class'	=> 'flex flex-row text-2xl text-primary1 font-serif space-x-4',
+					'menu_class'	=> 'flex flex-row text-xl text-must font-serif space-x-4 dark:text-background',
 
 					
                 )

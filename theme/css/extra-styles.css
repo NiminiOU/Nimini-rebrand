@@ -16,6 +16,14 @@
     
 }
 
+.pildikene-n {
+	filter: drop-shadow(transparent 1rem 1rem);
+}
+
+.pildikene-n:hover {
+	filter:drop-shadow(grey 1rem 1rem 15px);
+}
+
 /* Styles for blog and images */
 .post-nav {
     margin-top: 25px;
@@ -55,6 +63,18 @@
     float: left;
     padding-top: 15px;
 }
+
+img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image {
+    filter: grayscale(100%);
+    -webkit-filter: grayscale(100%);
+}
+
+img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image:hover {
+    filter: none;
+    -webkit-filter: grayscale(0);
+}
+
+
 /* Image size for the main image on single posts */
 
 .blog-image img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image {
