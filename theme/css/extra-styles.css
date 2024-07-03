@@ -127,3 +127,39 @@ and (max-width: 375px) {
     width: 100%;
     height: 100%;
 }
+
+/* Style the main tab content and icon area */
+.tabs-main-content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.tabs-main-content .text-content {
+    width: 60%;
+}
+
+.tabs-main-content .icon-content {
+    width: 35%;
+    text-align: center;
+}
+
+/* Styling for the teenused page, in the bottom for the icons and text of tech stack. Style the icon list below */
+.icon-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    list-style: none;
+    padding: 0;
+}
+
+.icon-list li {
+    flex: 1 1 calc(20% - 10px); /* Adjust the percentage to make sure there are 5 columns */
+    margin: 5px;
+    text-align: center;
+}
+
+.icon-list li img {
+    max-width: 100%;
+    cursor: pointer;
+}

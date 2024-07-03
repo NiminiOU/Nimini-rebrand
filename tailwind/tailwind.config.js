@@ -13,7 +13,11 @@ module.exports = {
 	],
 	theme: {
 		// Extend the default Tailwind theme.
-		extend: {},
+		extend: {
+			backgroundImage: {
+				'teenus-bg': "url('/images/svg-s/laine-teenused.svg')"
+			}
+		},
 	},
 	corePlugins: {
 		// Disable Preflight base styles in builds targeting the editor.
