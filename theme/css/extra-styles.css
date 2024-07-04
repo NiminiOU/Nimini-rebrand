@@ -154,12 +154,36 @@ and (max-width: 375px) {
 }
 
 .icon-list li {
-    flex: 1 1 calc(20% - 10px); /* Adjust the percentage to make sure there are 5 columns */
+    flex: 1 1 calc(16.66% - 10px); /* Adjust the percentage to make sure there are 6 columns */
     margin: 5px;
     text-align: center;
+    
 }
 
 .icon-list li img {
     max-width: 100%;
     cursor: pointer;
 }
+
+/* Single teenused template */
+.kodulehe-punktid ul {
+    list-style-type: disc; /* Ensure default bullet points */
+    padding-left: 20px; /* Indent bullet points */
+    font-weight: 300;
+    
+}
+
+.kodulehe-punktid ul li {
+    color: #0E1116; /* Change the color of the text */
+    font-size: 16px; /* Change the size of the text */
+    margin-bottom: 10px; /* Add space between bullet points */
+    position: relative;
+}
+
+/* Change the color and size of the bullets */
+.kodulehe-punktid ul li::marker {
+    color: #A36DBE; /* Change the color of the bullet */
+    font-size: 20px; /* Change the size of the bullet */
+    
+}
+
