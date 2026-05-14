@@ -23,7 +23,13 @@ get_header();
 			// Start the Loop.
 			while ( have_posts() ) :
 				the_post();
-				get_template_part( 'template-parts/content/content', 'excerpt' );
+
+				// Use the project card template for the custom project post type.
+				if ( 'projekt' === get_post_type() ) {
+					get_template_part( 'template-parts/content/content', 'projektid' );
+				} else {
+					get_template_part( 'template-parts/content/content', 'excerpt' );
+				}
 
 				// End the loop.
 			endwhile;

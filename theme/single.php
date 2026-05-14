@@ -28,7 +28,7 @@ get_header();
                 }
                 ?>
 				
-				<div class="border-b-2 border-secondary mx-10 md:mx-16"></div>
+				
                 <?php if ( is_singular( 'post' ) ) {
                     // Previous/next post navigation.
                     the_post_navigation( array(

@@ -1,34 +1,40 @@
-function toggleDarkMode() {
+function syncDarkModeToggle() {
   const html = document.documentElement;
+  const toggle = document.getElementById('darkModeToggle');
   const toggleSwitch = document.getElementById('toggleSwitch');
   const sunIcon = document.getElementById('sunIcon');
   const moonIcon = document.getElementById('moonIcon');
+  const isDark = html.classList.contains('dark');
 
-  if (html.classList.contains('dark')) {
-      html.classList.remove('dark');
-      localStorage.theme = 'light';
-      toggleSwitch.classList.remove('dark:translate-x-16');
-      sunIcon.style.display = 'block'; // Show sun icon
-      moonIcon.style.display = 'none';  // Hide moon icon
-  } else {
-      html.classList.add('dark');
-      localStorage.theme = 'dark';
-      toggleSwitch.classList.add('dark:translate-x-16');
-      sunIcon.style.display = 'none';   // Hide sun icon
-      moonIcon.style.display = 'block'; // Show moon icon
+  if (toggle) {
+    toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+
+  if (toggleSwitch) {
+    toggleSwitch.classList.toggle('is-dark', isDark);
+  }
+
+  if (sunIcon && moonIcon) {
+    sunIcon.classList.toggle('hidden', isDark);
+    moonIcon.classList.toggle('hidden', !isDark);
   }
 }
 
-// Check localStorage or prefers-color-scheme to set dark mode
-if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+function toggleDarkMode() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark');
+
+  localStorage.theme = isDark ? 'dark' : 'light';
+  syncDarkModeToggle();
+}
+
+if (
+  localStorage.theme === 'dark' ||
+  ( ! ( 'theme' in localStorage ) && window.matchMedia( '(prefers-color-scheme: dark)' ).matches )
+) {
   document.documentElement.classList.add('dark');
 } else {
   document.documentElement.classList.remove('dark');
 }
 
-// Initially hide the moon icon by default
-document.addEventListener("DOMContentLoaded", function() {
-  const moonIcon = document.getElementById('moonIcon');
-  moonIcon.style.display = 'none';
-});
-  
+document.addEventListener('DOMContentLoaded', syncDarkModeToggle);

@@ -1,19 +1,268 @@
 /* Extra styles sheet for Nimini Custom Theme */
 
 
+html {
+    scroll-behavior: smooth;
+}
+
 .menu-block {
     display: flex;
     flex-direction: row;
 }
 
-.sunicon {
-    margin-left: 6px;
+.nimini-logo .custom-logo-link,
+.nimini-logo .custom-logo {
+    display: block;
 }
 
+.nimini-logo .custom-logo {
+    width: clamp(150px, 16vw, 295px);
+    max-height: 72px;
+    object-fit: contain;
+}
 
-.dark #moonIcon { 
-    display: block !important; 
-    
+.nimini-primary-menu a {
+    white-space: nowrap;
+    transition: color 180ms ease;
+}
+
+.nimini-primary-menu a:hover,
+.nimini-primary-menu .current-menu-item > a,
+.nimini-primary-menu .current_page_item > a {
+    color: #630A97;
+}
+
+.dark .nimini-primary-menu a:hover,
+.dark .nimini-primary-menu .current-menu-item > a,
+.dark .nimini-primary-menu .current_page_item > a {
+    color: #A36DBE;
+}
+
+.dark #toggleSwitch,
+#toggleSwitch.is-dark {
+    transform: translateX(3rem);
+}
+
+.nimini-mobile-menu > summary {
+    list-style: none;
+}
+
+.nimini-mobile-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.nimini-mobile-menu[open] > summary {
+    background: #630A97;
+    color: #fff;
+}
+
+.home #masthead,
+.page-template-esileht-template #masthead {
+    background: #A36DBE;
+}
+
+.home #masthead .nimini-primary-menu a,
+.home #masthead span.text-must,
+.home #masthead span.dark\:text-background,
+.page-template-esileht-template #masthead .nimini-primary-menu a,
+.page-template-esileht-template #masthead span.text-must,
+.page-template-esileht-template #masthead span.dark\:text-background {
+    color: #fff;
+}
+
+.home #masthead .nimini-primary-menu a:hover,
+.home #masthead .nimini-primary-menu .current-menu-item > a,
+.home #masthead .nimini-primary-menu .current_page_item > a,
+.page-template-esileht-template #masthead .nimini-primary-menu a:hover,
+.page-template-esileht-template #masthead .nimini-primary-menu .current-menu-item > a,
+.page-template-esileht-template #masthead .nimini-primary-menu .current_page_item > a {
+    color: #630A97;
+}
+
+#nimini-home-laptop {
+    cursor: grab;
+    touch-action: none;
+}
+
+#nimini-home-laptop.is-dragging {
+    cursor: grabbing;
+}
+
+#nimini-home-laptop canvas {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+#nimini-home-laptop.is-fallback + img {
+    display: block;
+}
+
+.nimini-typed-word::after {
+    content: "";
+    display: inline-block;
+    width: 0.08em;
+    height: 0.85em;
+    margin-left: 0.08em;
+    background: currentColor;
+    transform: translateY(0.1em);
+    animation: nimini-caret 0.9s step-end infinite;
+}
+
+.nimini-hero-prefix,
+.nimini-typed-word {
+    display: block;
+    white-space: nowrap;
+}
+
+.nimini-typed-word {
+    min-height: 1.08em;
+}
+
+@keyframes nimini-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
+.nimini-carousel-track {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.nimini-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.nimini-project-slide {
+    width: min(78vw, 560px);
+    scroll-snap-align: center;
+}
+
+.nimini-services-slider {
+    overflow-x: hidden;
+}
+
+.nimini-service-slide {
+    width: 100%;
+    scroll-snap-align: center;
+}
+
+.nimini-service-icon-wrap {
+    position: relative;
+    display: grid;
+    width: min(72vw, 430px);
+    aspect-ratio: 1;
+    place-items: center;
+    padding: 5rem;
+}
+
+.nimini-service-icon-wrap::before,
+.nimini-service-icon-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    z-index: 0;
+    border-radius: 34% 66% 62% 38% / 56% 35% 65% 44%;
+    background: #630A97;
+    opacity: 0.88;
+}
+
+.nimini-service-icon-wrap::after {
+    inset: 2% 16% 12% 0;
+    background: #A36DBE;
+    opacity: 0.62;
+    transform: rotate(-18deg);
+}
+
+.nimini-service-icon-wrap img {
+    position: relative;
+    z-index: 1;
+    filter: brightness(0) invert(1);
+}
+
+.nimini-testimonial-image {
+    border-radius: 41% 59% 53% 47% / 63% 38% 62% 37%;
+}
+
+.nimini-project-row {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nimini-project-frame {
+    position: relative;
+    display: flex;
+    min-height: clamp(280px, 41vw, 680px);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: clamp(22px, 3vw, 44px);
+    background: #A36DBE;
+    padding: clamp(18px, 3vw, 56px);
+}
+
+.nimini-project-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: clamp(14px, 1.6vw, 26px);
+    object-fit: cover;
+    object-position: top center;
+    box-shadow: 0 28px 52px rgba(14, 17, 22, 0.22);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.nimini-project-frame:hover .nimini-project-image {
+    transform: translateY(-6px);
+    box-shadow: 0 34px 68px rgba(14, 17, 22, 0.28);
+}
+
+.nimini-project-placeholder {
+    display: grid;
+    min-height: 320px;
+    width: 100%;
+    place-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    color: #fff;
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1023px) {
+    .nimini-logo .custom-logo {
+        max-height: 56px;
+    }
+
+    .nimini-project-frame {
+        min-height: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nimini-project-row {
+        grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+        gap: 4rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .nimini-project-image {
+        aspect-ratio: 4 / 3;
+    }
+
+    .nimini-service-icon-wrap {
+        padding: 4rem;
+    }
 }
 
 .pildikene-n {
@@ -120,13 +369,7 @@ and (max-width: 375px) {
     overflow: hidden;
 }
 
-#3d-model-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
+
 
 /* Style the main tab content and icon area */
 .tabs-main-content {
@@ -186,4 +429,3 @@ and (max-width: 375px) {
     font-size: 20px; /* Change the size of the bullet */
     
 }
-

@@ -155,7 +155,13 @@ add_action( 'widgets_init', 'nimini_custom_widgets_init' );
  */
 function nimini_custom_scripts() {
 	wp_enqueue_style( 'nimini-custom-style', get_stylesheet_uri(), array(), NIMINI_CUSTOM_VERSION );
-	wp_enqueue_script( 'nimini-custom-script', get_template_directory_uri() . '/js/script.min.js', array(), NIMINI_CUSTOM_VERSION, true );
+
+	if ( is_front_page() || is_page_template( 'esileht-template.php' ) ) {
+		$homepage_script_path = get_template_directory() . '/js/script.min.js';
+		$homepage_script_version = file_exists( $homepage_script_path ) ? filemtime( $homepage_script_path ) : NIMINI_CUSTOM_VERSION;
+
+		wp_enqueue_script( 'nimini-custom-script', get_template_directory_uri() . '/js/script.min.js', array(), $homepage_script_version, true );
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -227,6 +233,11 @@ require get_template_directory() . '/inc/template-functions.php';
 */
 require get_template_directory() .'/inc/customizer.php';
 
+/**
+ * Homepage option fields and helpers.
+ */
+require get_template_directory() . '/inc/homepage-options.php';
+
 // Adding Dashicons in WordPress Front-end
 /********************************************************/
 add_action( 'wp_enqueue_scripts', 'load_dashicons_front_end' );
@@ -253,6 +264,10 @@ add_action( 'after_setup_theme', 'themename_custom_logo_setup' );
 
 // Three.js and 3D model stuff
 function enqueue_threejs() {
+	if ( ! is_page_template( 'template-3d.php' ) ) {
+		return;
+	}
+
     wp_enqueue_script('three-js', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', array(), '128', true);
     wp_enqueue_script('gltf-loader', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', array('three-js'), '128', true);
     wp_enqueue_script('orbit-controls', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js', array('three-js'), '128', true);
