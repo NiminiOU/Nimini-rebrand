@@ -1,11 +1,8 @@
 <?php
 /**
- * The main template file
+ * The main template file — generic fallback
  *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no `home.php` file exists.
+ * Used when no more specific template matches a query.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
@@ -15,41 +12,25 @@
 get_header();
 ?>
 
-<section id="primary bg-background">
-			<header class="py-16 mb-3 mx-16">
-            	<h1 class="font-serif text-3xl md:text-5xl text-center text-secondary font-bold">Blogi</h1>
-            </header><!-- .entry-header -->
-		<main class="grid grid-cols-auto gap-2 place-items-center mx-16 pb-10 md:grid-cols-2 md:gap-16">
-			
-			<?php
-			if ( have_posts() ) {
+<main id="primary" class="mx-auto max-w-[1800px] px-6 py-16 sm:px-10 lg:px-16 xl:px-24">
 
-				if ( is_home() && ! is_front_page() ) :
-					?>
-					
-					<?php
-				endif;
+	<?php
+	if ( have_posts() ) {
 
-				// Load posts loop.
-				while ( have_posts() ) {
-					the_post();
-					get_template_part( 'template-parts/content/content', 'excerpt' );
-				}
+		while ( have_posts() ) {
+			the_post();
+			get_template_part( 'template-parts/content/content', get_post_type() );
+		}
 
-				// Previous/next page navigation.
-				nimini_custom_the_posts_navigation();
+		nimini_custom_the_posts_navigation();
 
-			} else {
+	} else {
 
-				// If no content, include the "No posts found" template.
-				get_template_part( 'template-parts/content/content', 'none' );
+		get_template_part( 'template-parts/content/content', 'none' );
 
-			}
-			?>
+	}
+	?>
 
-		</main><!-- #main -->
-	</section><!-- #primary -->
+</main>
 
-
-<?php
-get_footer();
+<?php get_footer();

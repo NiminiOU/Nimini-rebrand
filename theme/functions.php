@@ -42,6 +42,66 @@ if ( ! defined( 'NIMINI_CUSTOM_TYPOGRAPHY_CLASSES' ) ) {
 	);
 }
 
+/**
+ * Resolve a site asset that may live in the Nimini Core plugin.
+ *
+ * @param string $relative_path Asset path relative to the Nimini Core plugin root.
+ * @param string $fallback_relative_path Optional asset path relative to the theme root.
+ * @return string
+ */
+function nimini_custom_asset_path( $relative_path, $fallback_relative_path = '' ) {
+	$relative_path          = ltrim( $relative_path, '/' );
+	$fallback_relative_path = $fallback_relative_path ? ltrim( $fallback_relative_path, '/' ) : $relative_path;
+
+	if ( function_exists( 'nimini_core_asset_path' ) ) {
+		$core_asset_path = nimini_core_asset_path( $relative_path );
+
+		if ( file_exists( $core_asset_path ) ) {
+			return $core_asset_path;
+		}
+	}
+
+	if ( defined( 'WP_PLUGIN_DIR' ) ) {
+		$core_asset_path = trailingslashit( WP_PLUGIN_DIR ) . 'nimini-core/' . $relative_path;
+
+		if ( file_exists( $core_asset_path ) ) {
+			return $core_asset_path;
+		}
+	}
+
+	$theme_asset_path = get_template_directory() . '/' . $fallback_relative_path;
+
+	return file_exists( $theme_asset_path ) ? $theme_asset_path : '';
+}
+
+/**
+ * Resolve a site asset URL that may live in the Nimini Core plugin.
+ *
+ * @param string $relative_path Asset path relative to the Nimini Core plugin root.
+ * @param string $fallback_relative_path Optional asset path relative to the theme root.
+ * @return string
+ */
+function nimini_custom_asset_url( $relative_path, $fallback_relative_path = '' ) {
+	$relative_path          = ltrim( $relative_path, '/' );
+	$fallback_relative_path = $fallback_relative_path ? ltrim( $fallback_relative_path, '/' ) : $relative_path;
+
+	if ( function_exists( 'nimini_core_asset_url' ) && function_exists( 'nimini_core_asset_exists' ) && nimini_core_asset_exists( $relative_path ) ) {
+		return nimini_core_asset_url( $relative_path );
+	}
+
+	if ( defined( 'WP_PLUGIN_DIR' ) ) {
+		$core_asset_path = trailingslashit( WP_PLUGIN_DIR ) . 'nimini-core/' . $relative_path;
+
+		if ( file_exists( $core_asset_path ) ) {
+			return content_url( 'plugins/nimini-core/' . $relative_path );
+		}
+	}
+
+	$theme_asset_path = get_template_directory() . '/' . $fallback_relative_path;
+
+	return file_exists( $theme_asset_path ) ? get_template_directory_uri() . '/' . $fallback_relative_path : '';
+}
+
 if ( ! function_exists( 'nimini_custom_setup' ) ) :
 	/**
 	 * Sets up theme defaults and registers support for various WordPress features.
@@ -126,9 +186,38 @@ add_action( 'after_setup_theme', 'nimini_custom_setup' );
 
 // Enqueue extra css File //
 function enqueue_extra_styles() {
-    wp_enqueue_style( 'extra-style', get_template_directory_uri() . '/css/extra-styles.css', array(), filemtime( get_template_directory() . '/css/extra-styles.css' ), 'all' );
+    wp_enqueue_style( 'extra-style', get_template_directory_uri() . '/css/extra-styles.css', array( 'nimini-custom-style' ), filemtime( get_template_directory() . '/css/extra-styles.css' ), 'all' );
 }
-add_action( 'wp_enqueue_scripts', 'enqueue_extra_styles' );
+add_action( 'wp_enqueue_scripts', 'enqueue_extra_styles', 20 );
+
+/**
+ * Apply the saved color scheme before styles render to avoid a light-mode flash.
+ */
+function nimini_custom_print_color_scheme_script() {
+	?>
+	<script>
+		(function () {
+			var prefersDark = false;
+			var storedTheme = null;
+
+			try {
+				storedTheme = window.localStorage.getItem('theme');
+			} catch (error) {
+				storedTheme = null;
+			}
+
+			if (window.matchMedia) {
+				prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			}
+
+			var isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
+			document.documentElement.classList.toggle('dark', isDark);
+			document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+		})();
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'nimini_custom_print_color_scheme_script', 0 );
 
 /**
  * Register widget area.
@@ -174,9 +263,12 @@ add_action( 'wp_enqueue_scripts', 'nimini_custom_scripts' );
  */
 
  function enqueue_toggle_dark_script() {
-    wp_enqueue_script('toggle-dark', get_template_directory_uri() . '/js/toggle-dark.js', array(), null, true);
+	$toggle_dark_script_path = get_template_directory() . '/js/toggle-dark.js';
+	$toggle_dark_version     = file_exists( $toggle_dark_script_path ) ? filemtime( $toggle_dark_script_path ) : NIMINI_CUSTOM_VERSION;
+
+	wp_enqueue_script( 'toggle-dark', get_template_directory_uri() . '/js/toggle-dark.js', array(), $toggle_dark_version, true );
 }
-add_action('wp_enqueue_scripts', 'enqueue_toggle_dark_script');
+add_action( 'wp_enqueue_scripts', 'enqueue_toggle_dark_script' );
 
 /**
  * Enqueue the block editor script.
@@ -229,6 +321,11 @@ require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/template-functions.php';
 
 /**
+ * WPML helpers for dynamic theme strings.
+ */
+require get_template_directory() . '/inc/wpml-helpers.php';
+
+/**
 * Customizer additions.
 */
 require get_template_directory() .'/inc/customizer.php';
@@ -237,6 +334,21 @@ require get_template_directory() .'/inc/customizer.php';
  * Homepage option fields and helpers.
  */
 require get_template_directory() . '/inc/homepage-options.php';
+
+/**
+ * Services page option fields and helpers.
+ */
+require get_template_directory() . '/inc/services-options.php';
+
+/**
+ * Projekt post type ACF fields (device mockup screenshots).
+ */
+require get_template_directory() . '/inc/projekt-fields.php';
+
+/**
+ * Klient (testimonial) custom post type + ACF fields.
+ */
+require get_template_directory() . '/inc/klient-cpt.php';
 
 // Adding Dashicons in WordPress Front-end
 /********************************************************/
@@ -261,6 +373,14 @@ function themename_custom_logo_setup() {
 	add_theme_support( 'custom-logo', $defaults );
 }
 add_action( 'after_setup_theme', 'themename_custom_logo_setup' );
+
+// Limit blog posts page to 9 per page
+function nimini_custom_blog_posts_per_page( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_home() ) {
+		$query->set( 'posts_per_page', 9 );
+	}
+}
+add_action( 'pre_get_posts', 'nimini_custom_blog_posts_per_page' );
 
 // Three.js and 3D model stuff
 function enqueue_threejs() {

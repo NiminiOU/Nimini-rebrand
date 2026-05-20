@@ -2,7 +2,66 @@
 
 
 html {
+    color-scheme: light;
     scroll-behavior: smooth;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+
+body,
+#page {
+    min-height: 100vh;
+}
+
+html.dark body,
+html.dark #page,
+html.dark #content,
+html.dark main.bg-background,
+html.dark section.bg-background,
+html.dark #primary.bg-background {
+    background-color: #0E1116;
+    color: #fff;
+}
+
+html.dark #primary,
+html.dark #main,
+html.dark .entry-content,
+html.dark .page-content {
+    color: #fff;
+}
+
+html.dark .prose {
+    --tw-prose-body: var(--tw-prose-invert-body);
+    --tw-prose-headings: var(--tw-prose-invert-headings);
+    --tw-prose-lead: var(--tw-prose-invert-lead);
+    --tw-prose-links: var(--tw-prose-invert-links);
+    --tw-prose-bold: var(--tw-prose-invert-bold);
+    --tw-prose-counters: var(--tw-prose-invert-counters);
+    --tw-prose-bullets: var(--tw-prose-invert-bullets);
+    --tw-prose-hr: var(--tw-prose-invert-hr);
+    --tw-prose-quotes: var(--tw-prose-invert-quotes);
+    --tw-prose-quote-borders: var(--tw-prose-invert-quote-borders);
+    --tw-prose-captions: var(--tw-prose-invert-captions);
+    --tw-prose-kbd: var(--tw-prose-invert-kbd);
+    --tw-prose-kbd-shadows: var(--tw-prose-invert-kbd-shadows);
+    --tw-prose-code: var(--tw-prose-invert-code);
+    --tw-prose-pre-code: var(--tw-prose-invert-pre-code);
+    --tw-prose-pre-bg: var(--tw-prose-invert-pre-bg);
+    --tw-prose-th-borders: var(--tw-prose-invert-th-borders);
+    --tw-prose-td-borders: var(--tw-prose-invert-td-borders);
+}
+
+html.dark .bg-secondary.text-background,
+html.dark .bg-secondary .text-background,
+html.dark .bg-secondary .text-valge,
+html.dark .bg-secondary .text-white {
+    color: #0E1116;
+}
+
+html.dark .bg-secondary .border-background\/40 {
+    border-color: rgba(14, 17, 22, 0.4);
 }
 
 .menu-block {
@@ -10,20 +69,267 @@ html {
     flex-direction: row;
 }
 
-.nimini-logo .custom-logo-link,
-.nimini-logo .custom-logo {
-    display: block;
+.nimini-logo,
+.nimini-logo .custom-logo-link {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: 210px;
+    height: 57px;
 }
 
 .nimini-logo .custom-logo {
-    width: clamp(150px, 16vw, 295px);
-    max-height: 72px;
+    display: block;
+    width: 210px;
+    height: 57px;
+    max-width: none;
+    max-height: none;
     object-fit: contain;
 }
 
-.nimini-primary-menu a {
+.nimini-primary-menu a,
+#nimini-mobile-menu-items a {
+    display: inline-flex;
+    align-items: center;
     white-space: nowrap;
+    text-transform: uppercase;
     transition: color 180ms ease;
+}
+
+.nimini-primary-menu,
+.nimini-primary-menu .sub-menu,
+#nimini-mobile-menu-items,
+#nimini-mobile-menu-items .sub-menu {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+.nimini-primary-menu li {
+    position: relative;
+}
+
+.nimini-primary-menu .menu-item-has-children > a::after,
+.nimini-primary-menu .page_item_has_children > a::after,
+#nimini-mobile-menu-items .menu-item-has-children > a::after,
+#nimini-mobile-menu-items .page_item_has_children > a::after {
+    content: "";
+    display: inline-block;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-left: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-0.12rem);
+    transform-origin: center;
+}
+
+.nimini-primary-menu .sub-menu {
+    position: absolute;
+    top: calc(100% + 0.85rem);
+    left: 50%;
+    z-index: 60;
+    min-width: 13rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(99, 10, 151, 0.14);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(14, 17, 22, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.5rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    visibility: hidden;
+}
+
+.nimini-primary-menu .sub-menu::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 0.85rem;
+}
+
+.nimini-primary-menu .sub-menu .sub-menu {
+    top: -0.8rem;
+    left: calc(100% + 0.6rem);
+    transform: translate(0.5rem, 0);
+}
+
+.nimini-primary-menu .sub-menu .sub-menu::before {
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    left: auto;
+    width: 0.6rem;
+    height: auto;
+}
+
+.nimini-primary-menu li:hover > .sub-menu,
+.nimini-primary-menu li:focus-within > .sub-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    visibility: visible;
+}
+
+.nimini-primary-menu .sub-menu li:hover > .sub-menu,
+.nimini-primary-menu .sub-menu li:focus-within > .sub-menu {
+    transform: translate(0, 0);
+}
+
+.nimini-primary-menu .sub-menu a {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-radius: 0.45rem;
+    color: #0E1116;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    padding: 0.65rem 0.75rem;
+}
+
+.nimini-primary-menu .sub-menu a:hover,
+.nimini-primary-menu .sub-menu .current-menu-item > a,
+.nimini-primary-menu .sub-menu .current_page_item > a {
+    background: rgba(99, 10, 151, 0.08);
+    color: #630A97;
+}
+
+html.dark .nimini-primary-menu .sub-menu {
+    border-color: rgba(163, 109, 190, 0.3);
+    background: #0E1116;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+html.dark .nimini-primary-menu .sub-menu a {
+    color: #fff;
+}
+
+html.dark .nimini-primary-menu .sub-menu a:hover,
+html.dark .nimini-primary-menu .sub-menu .current-menu-item > a,
+html.dark .nimini-primary-menu .sub-menu .current_page_item > a {
+    background: rgba(163, 109, 190, 0.2);
+    color: #A36DBE;
+}
+
+#nimini-mobile-menu-items .sub-menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 0.85rem 0 1rem 0.35rem;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(99, 10, 151, 0.28);
+    font-size: 0.95rem;
+}
+
+#nimini-mobile-menu-items .menu-item-has-children.is-submenu-open > .sub-menu,
+#nimini-mobile-menu-items .page_item_has_children.is-submenu-open > .sub-menu {
+    display: flex;
+}
+
+#nimini-mobile-menu-items .menu-item-has-children.is-submenu-open > a::after,
+#nimini-mobile-menu-items .page_item_has_children.is-submenu-open > a::after {
+    transform: rotate(-135deg) translate(-0.12rem, -0.12rem);
+}
+
+#nimini-mobile-menu-items .sub-menu a {
+    white-space: normal;
+}
+
+html.dark #nimini-mobile-menu-items .sub-menu {
+    border-left-color: rgba(163, 109, 190, 0.45);
+}
+
+.nimini-language-switcher {
+    position: relative;
+    align-items: center;
+    color: inherit;
+    line-height: 1;
+}
+
+.nimini-language-switcher-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nimini-language-switcher-current::-webkit-details-marker {
+    display: none;
+}
+
+.nimini-language-switcher-current:focus-visible {
+    border-radius: 0.35rem;
+    outline: 2px solid currentColor;
+    outline-offset: 0.25rem;
+}
+
+.nimini-language-switcher-menu {
+    position: absolute;
+    top: calc(100% + 0.85rem);
+    right: 0;
+    z-index: 60;
+    min-width: 5.5rem;
+    margin: 0;
+    padding: 0.45rem;
+    border: 1px solid rgba(99, 10, 151, 0.14);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(14, 17, 22, 0.16);
+    list-style: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    visibility: hidden;
+}
+
+.nimini-language-switcher[open] .nimini-language-switcher-menu,
+.nimini-language-switcher:hover .nimini-language-switcher-menu,
+.nimini-language-switcher:focus-within .nimini-language-switcher-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.nimini-language-switcher-option {
+    display: flex;
+    justify-content: center;
+    border-radius: 0.45rem;
+    color: #0E1116;
+    padding: 0.55rem 0.7rem;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.nimini-language-switcher-option:hover,
+.nimini-language-switcher-option:focus-visible,
+.nimini-language-switcher-option.is-active {
+    background: rgba(99, 10, 151, 0.08);
+    color: #630A97;
+}
+
+html.dark .nimini-language-switcher-menu {
+    border-color: rgba(163, 109, 190, 0.3);
+    background: #0E1116;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+html.dark .nimini-language-switcher-option {
+    color: #fff;
+}
+
+html.dark .nimini-language-switcher-option:hover,
+html.dark .nimini-language-switcher-option:focus-visible,
+html.dark .nimini-language-switcher-option.is-active {
+    background: rgba(163, 109, 190, 0.2);
+    color: #A36DBE;
 }
 
 .nimini-primary-menu a:hover,
@@ -43,8 +349,29 @@ html {
     transform: translateX(3rem);
 }
 
+#toggleSwitch [data-dark-mode-sun],
+#toggleSwitch [data-dark-mode-moon] {
+    display: block;
+    flex: 0 0 auto;
+}
+
+#toggleSwitch [data-dark-mode-moon],
+html.dark #toggleSwitch [data-dark-mode-sun] {
+    display: none;
+}
+
+html.dark #toggleSwitch [data-dark-mode-moon] {
+    display: block;
+}
+
 .nimini-mobile-menu > summary {
     list-style: none;
+}
+
+.nimini-mobile-menu > summary:focus,
+.nimini-mobile-menu > summary:focus-visible {
+    outline: none;
+    box-shadow: none;
 }
 
 .nimini-mobile-menu > summary::-webkit-details-marker {
@@ -52,6 +379,184 @@ html {
 }
 
 .nimini-mobile-menu[open] > summary {
+    background: #630A97;
+    color: #fff;
+}
+
+html.dark .nimini-mobile-menu[open] > summary {
+    color: #0E1116;
+}
+
+.nimini-mobile-menu-panel {
+    display: none;
+}
+
+.nimini-mobile-menu-shell {
+    display: flex;
+    min-height: calc(100vh - 2rem);
+    min-height: calc(100dvh - 2rem);
+    width: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    border-radius: 1.65rem;
+    background: #fff;
+    box-shadow: 0 24px 58px rgba(14, 17, 22, 0.22);
+}
+
+.nimini-mobile-menu-bar {
+    display: flex;
+    min-height: 5.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding: 0.8rem 0.85rem 0.8rem 1rem;
+    background: #fff;
+}
+
+.nimini-mobile-menu-logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.nimini-mobile-menu-logo-link img {
+    display: block;
+    width: min(13.5rem, 45vw);
+    height: auto;
+}
+
+.nimini-mobile-menu-actions {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.nimini-mobile-menu-close,
+.nimini-mobile-theme-toggle {
+    flex: 0 0 auto;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.nimini-mobile-menu-close {
+    display: inline-flex;
+    height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #0E1116;
+    border-radius: 9999px;
+    background: #fff;
+    color: #0E1116;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0 1.15rem;
+}
+
+.nimini-mobile-menu-close:hover {
+    background: #0E1116;
+    color: #fff;
+}
+
+.nimini-mobile-menu-close:focus,
+.nimini-mobile-menu-close:focus-visible,
+.nimini-mobile-theme-toggle:focus,
+.nimini-mobile-theme-toggle:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.nimini-mobile-theme-toggle {
+    display: inline-flex;
+    width: 3.25rem;
+    height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 1.1rem;
+    background: #A36DBE;
+    color: #0E1116;
+}
+
+.nimini-mobile-theme-toggle:hover {
+    transform: translateY(-1px);
+}
+
+.nimini-mobile-theme-toggle-icon {
+    width: 1.55rem;
+    height: 1.55rem;
+}
+
+.nimini-mobile-theme-toggle-icon:not(.hidden) {
+    display: block;
+}
+
+.nimini-mobile-theme-toggle-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nimini-mobile-menu-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 0 0.75rem 0.75rem;
+    border-radius: 1.75rem;
+    background: #A36DBE;
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+}
+
+.nimini-mobile-menu-contact {
+    display: inline-flex;
+    width: 100%;
+    min-height: 4rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #630A97;
+    color: #fff;
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.nimini-mobile-menu-contact:hover {
+    background: #0E1116;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+html.dark .nimini-mobile-menu-shell,
+html.dark .nimini-mobile-menu-bar {
+    background: #0E1116;
+}
+
+html.dark .nimini-mobile-menu-shell {
+    border-color: rgba(163, 109, 190, 0.46);
+    box-shadow: 0 24px 58px rgba(0, 0, 0, 0.42);
+}
+
+html.dark .nimini-mobile-menu-close {
+    border-color: #fff;
+    background: transparent;
+    color: #fff;
+}
+
+html.dark .nimini-mobile-menu-close:hover {
+    background: #fff;
+    color: #0E1116;
+}
+
+html.dark .nimini-mobile-theme-toggle {
     background: #630A97;
     color: #fff;
 }
@@ -64,9 +569,31 @@ html {
 .home #masthead .nimini-primary-menu a,
 .home #masthead span.text-must,
 .home #masthead span.dark\:text-background,
+.home #masthead .nimini-language-switcher,
 .page-template-esileht-template #masthead .nimini-primary-menu a,
 .page-template-esileht-template #masthead span.text-must,
-.page-template-esileht-template #masthead span.dark\:text-background {
+.page-template-esileht-template #masthead span.dark\:text-background,
+.page-template-esileht-template #masthead .nimini-language-switcher {
+    color: #fff;
+}
+
+html.dark body.home #masthead .nimini-primary-menu > li > a,
+html.dark body.home #masthead span.text-must,
+html.dark body.home #masthead span.dark\:text-background,
+html.dark body.home #masthead .nimini-language-switcher,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu > li > a,
+html.dark body.page-template-esileht-template #masthead span.text-must,
+html.dark body.page-template-esileht-template #masthead span.dark\:text-background,
+html.dark body.page-template-esileht-template #masthead .nimini-language-switcher {
+    color: #0E1116;
+}
+
+#masthead a.bg-primary.text-background,
+html.dark #masthead a.bg-primary.text-background,
+#masthead a.bg-primary.text-background:hover,
+#masthead a.bg-primary.text-background:focus-visible,
+html.dark #masthead a.bg-primary.text-background:hover,
+html.dark #masthead a.bg-primary.text-background:focus-visible {
     color: #fff;
 }
 
@@ -78,6 +605,235 @@ html {
 .page-template-esileht-template #masthead .nimini-primary-menu .current_page_item > a {
     color: #630A97;
 }
+
+html.dark body.home #masthead .nimini-primary-menu > li > a:hover,
+html.dark body.home #masthead .nimini-primary-menu > .current-menu-item > a,
+html.dark body.home #masthead .nimini-primary-menu > .current_page_item > a,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu > li > a:hover,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu > .current-menu-item > a,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu > .current_page_item > a {
+    color: #0E1116;
+}
+
+.home #masthead .nimini-primary-menu .sub-menu a,
+.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu a {
+    color: #0E1116;
+}
+
+.home #masthead .nimini-primary-menu .sub-menu a:hover,
+.home #masthead .nimini-primary-menu .sub-menu .current-menu-item > a,
+.home #masthead .nimini-primary-menu .sub-menu .current_page_item > a,
+.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu a:hover,
+.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu .current-menu-item > a,
+.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu .current_page_item > a {
+    color: #630A97;
+}
+
+html.dark body.home #masthead .nimini-primary-menu .sub-menu a,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu a {
+    color: #fff;
+}
+
+html.dark body.home #masthead .nimini-primary-menu .sub-menu a:hover,
+html.dark body.home #masthead .nimini-primary-menu .sub-menu .current-menu-item > a,
+html.dark body.home #masthead .nimini-primary-menu .sub-menu .current_page_item > a,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu a:hover,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu .current-menu-item > a,
+html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .sub-menu .current_page_item > a {
+    color: #A36DBE;
+}
+
+.nimini-footer-legal {
+    border-top: 2px solid #fff;
+    color: #fff;
+    padding: 1.5rem 0 2rem;
+    text-align: center;
+}
+
+.nimini-footer-legal p {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.dark .nimini-footer-legal {
+    border-top-color: #0E1116;
+    color: #0E1116;
+}
+
+.nimini-footer-wrap,
+.nimini-footer-grid,
+.nimini-footer-bottom,
+.nimini-newsletter-block {
+    text-align: center;
+}
+
+.nimini-footer-cta-heading {
+    text-align: center;
+}
+
+.nimini-footer-grid {
+    justify-items: center;
+}
+
+.nimini-footer-grid > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nimini-footer-bottom {
+    align-items: center;
+    width: 100%;
+}
+
+.nimini-footer-logo-link,
+.nimini-footer-partner-link {
+    justify-content: center;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+#colophon nav ul {
+    align-items: center;
+    text-align: center;
+}
+
+.nimini-newsletter-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 28rem);
+    margin-right: auto;
+    margin-left: auto;
+    text-align: left;
+}
+
+.nimini-newsletter-form {
+    margin-top: 0.75rem;
+}
+
+.nimini-newsletter-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+}
+
+.nimini-newsletter-fields input,
+.nimini-newsletter-fields button {
+    min-height: 3rem;
+    border-radius: 9999px;
+    font: inherit;
+}
+
+.nimini-newsletter-fields input {
+    width: 100%;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    padding: 0.65rem 1.35rem;
+    text-align: center;
+}
+
+.nimini-newsletter-fields input::placeholder {
+    color: currentColor;
+    opacity: 0.58;
+}
+
+.nimini-newsletter-fields button,
+.nimini-newsletter-submit {
+    border: 1px solid #fff;
+    background: #fff;
+    color: #630A97;
+    -webkit-text-fill-color: #630A97;
+    padding: 0.65rem 1.5rem;
+    font-weight: 600;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.nimini-newsletter-fields button:hover,
+.nimini-newsletter-fields button:focus-visible,
+.nimini-newsletter-submit:hover,
+.nimini-newsletter-submit:focus-visible {
+    border-color: #630A97;
+    background: #630A97;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+}
+
+.nimini-newsletter-fields button:disabled,
+.nimini-newsletter-submit:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.dark .nimini-newsletter-fields button,
+.dark .nimini-newsletter-submit {
+    border-color: #fff;
+    background: #fff;
+    color: #630A97;
+    -webkit-text-fill-color: #630A97;
+}
+
+.dark .nimini-newsletter-fields button:hover,
+.dark .nimini-newsletter-fields button:focus-visible,
+.dark .nimini-newsletter-submit:hover,
+.dark .nimini-newsletter-submit:focus-visible {
+    border-color: #630A97;
+    background: #630A97;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+}
+
+@media (min-width: 768px) {
+    .nimini-footer-legal p {
+        font-size: 1rem;
+    }
+
+    .nimini-footer-bottom {
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .nimini-newsletter-block {
+        text-align: left;
+    }
+
+    .nimini-newsletter-inner {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .nimini-footer-bottom > div:last-child {
+        margin-left: auto;
+    }
+
+    .nimini-footer-partner-link {
+        justify-content: flex-end;
+        margin-right: 0;
+        margin-left: auto;
+    }
+
+    .nimini-newsletter-fields {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .nimini-newsletter-fields input {
+        width: 18rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nimini-footer-cta-heading {
+        text-align: left;
+    }
+}
+
 
 #nimini-home-laptop {
     cursor: grab;
@@ -92,10 +848,26 @@ html {
     display: block;
     height: 100%;
     width: 100%;
+    opacity: 0;
+    transition: opacity 350ms ease-out;
 }
 
-#nimini-home-laptop.is-fallback + img {
-    display: block;
+#nimini-home-laptop.is-model-loaded canvas {
+    opacity: 1;
+}
+
+.nimini-home .nimini-home-hero-inner {
+    min-height: auto;
+}
+
+.nimini-home .nimini-home-hero-model {
+    min-height: clamp(340px, 92vw, 500px);
+}
+
+.nimini-home .nimini-home-hero-copy {
+    width: 100%;
+    justify-self: center;
+    text-align: center;
 }
 
 .nimini-typed-word::after {
@@ -109,13 +881,14 @@ html {
     animation: nimini-caret 0.9s step-end infinite;
 }
 
-.nimini-hero-prefix,
-.nimini-typed-word {
+.nimini-hero-prefix {
     display: block;
     white-space: nowrap;
 }
 
 .nimini-typed-word {
+    display: block;
+    white-space: pre-line;
     min-height: 1.08em;
 }
 
@@ -129,27 +902,188 @@ html {
     display: flex;
     gap: 2rem;
     overflow-x: auto;
+    overflow-y: visible;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    cursor: grab;
+    padding-top: 1rem;
+    padding-bottom: 50px;
 }
 
 .nimini-carousel-track::-webkit-scrollbar {
     display: none;
 }
 
+.nimini-carousel-track.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    user-select: none;
+    scroll-snap-type: none;
+}
+
 .nimini-project-slide {
     width: min(78vw, 560px);
     scroll-snap-align: center;
+    transition: box-shadow 360ms ease, transform 360ms ease;
+}
+
+/* In the archive grid, the card fills the column */
+.nimini-project-row .nimini-project-slide {
+    width: 100%;
+}
+
+.nimini-filter-btn.is-active {
+    background: #630A97;
+    color: #fff;
+}
+
+html.dark .nimini-filter-btn.is-active,
+html.dark .nimini-filter-btn:hover {
+    color: #0E1116;
+}
+
+.nimini-project-slide:hover {
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
+    transform: translateY(-4px);
+}
+
+.nimini-home .nimini-project-slide {
+    padding: 1.5rem;
+}
+
+.nimini-home-project-link {
+    padding-left: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.35rem);
+    transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.nimini-home .nimini-project-slide:hover .nimini-home-project-link,
+.nimini-home .nimini-project-slide:focus-within .nimini-home-project-link {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 .nimini-services-slider {
-    overflow-x: hidden;
+    overflow-x: auto;
 }
 
 .nimini-service-slide {
     width: 100%;
     scroll-snap-align: center;
+}
+
+.nimini-service-art {
+    position: relative;
+    width: min(72vw, 300px);
+    aspect-ratio: 1;
+    margin: 0 auto 1rem;
+    transform: translateX(-8%);
+}
+
+.nimini-service-art-vector,
+.nimini-service-art-image {
+    display: block;
+    position: absolute;
+}
+
+.nimini-service-art-vector {
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    transition: transform 300ms ease;
+}
+
+.nimini-service-art-vector--offset {
+    left: 16%;
+    z-index: 20;
+}
+
+.nimini-service-art:hover .nimini-service-art-vector {
+    transform: rotate(20deg);
+}
+
+.nimini-service-art-image {
+    top: 18%;
+    left: 22%;
+    z-index: 30;
+    width: 72%;
+    height: 72%;
+    border-radius: 1.5rem;
+    object-fit: cover;
+}
+
+.nimini-service-copy {
+    max-width: 42rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.nimini-service-description {
+    text-align: justify;
+    text-align-last: left;
+}
+
+.nimini-teenused-row {
+    margin-top: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+.nimini-teenused-copy {
+    padding: 0;
+}
+
+.nimini-teenused-service-art {
+    position: relative;
+    width: min(72vw, 300px);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    margin: 0 auto;
+}
+
+.nimini-teenused-service-vector,
+.nimini-teenused-service-image {
+    display: block;
+    position: absolute;
+}
+
+.nimini-teenused-service-vector {
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    transition: transform 300ms ease;
+}
+
+.nimini-teenused-service-vector--offset {
+    left: 16%;
+    z-index: 20;
+}
+
+.nimini-teenused-service-art:hover .nimini-teenused-service-vector {
+    transform: rotate(20deg);
+}
+
+.nimini-teenused-service-image {
+    top: 18%;
+    left: 22%;
+    z-index: 30;
+    width: 72%;
+    height: 72%;
+    border-radius: 1.5rem;
+    object-fit: cover;
+}
+
+@media (max-width: 767px) {
+    .nimini-teenused-service-art {
+        transform: translateX(-8%);
+    }
 }
 
 .nimini-service-icon-wrap {
@@ -161,32 +1095,37 @@ html {
     padding: 5rem;
 }
 
-.nimini-service-icon-wrap::before,
-.nimini-service-icon-wrap::after {
-    content: "";
-    position: absolute;
-    inset: 9%;
-    z-index: 0;
-    border-radius: 34% 66% 62% 38% / 56% 35% 65% 44%;
-    background: #630A97;
-    opacity: 0.88;
-}
-
-.nimini-service-icon-wrap::after {
-    inset: 2% 16% 12% 0;
-    background: #A36DBE;
-    opacity: 0.62;
-    transform: rotate(-18deg);
-}
-
-.nimini-service-icon-wrap img {
-    position: relative;
-    z-index: 1;
-    filter: brightness(0) invert(1);
-}
 
 .nimini-testimonial-image {
     border-radius: 41% 59% 53% 47% / 63% 38% 62% 37%;
+    filter: grayscale(100%);
+    -webkit-filter: grayscale(100%);
+    transition: filter 400ms ease, -webkit-filter 400ms ease, border-radius 600ms ease;
+    cursor: pointer;
+}
+
+.nimini-testimonial-image:hover {
+    filter: grayscale(0);
+    -webkit-filter: grayscale(0);
+    border-radius: 58% 42% 38% 62% / 41% 56% 44% 59%;
+}
+
+.nimini-testimonial-slide {
+    width: 100%;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 768px) {
+    .nimini-testimonial-slide {
+        width: calc(50% - 1rem);
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+    }
 }
 
 .nimini-project-row {
@@ -238,9 +1177,115 @@ html {
     text-transform: uppercase;
 }
 
+html.dark .bg-secondary .nimini-project-placeholder {
+    border-color: rgba(14, 17, 22, 0.5);
+    color: #0E1116;
+}
+
 @media (max-width: 1023px) {
-    .nimini-logo .custom-logo {
-        max-height: 56px;
+    #masthead .nimini-mobile-menu[open] .nimini-mobile-menu-panel {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        box-sizing: border-box;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin-top: 0;
+        overflow-y: auto;
+        border-top: 0;
+        border-radius: 0;
+        background: #A36DBE;
+        padding: 1rem;
+        box-shadow: none;
+    }
+
+    html.dark #masthead .nimini-mobile-menu[open] .nimini-mobile-menu-panel {
+        background: #0E1116;
+    }
+
+    #nimini-mobile-menu-items {
+        gap: 0;
+        color: #fff;
+    }
+
+    #nimini-mobile-menu-items a {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+        color: #fff;
+        font-size: clamp(2.15rem, 9vw, 3.5rem);
+        font-weight: 500;
+        line-height: 1.05;
+        padding: 0.85rem 0;
+        text-transform: none;
+        white-space: normal;
+    }
+
+    #nimini-mobile-menu-items a:hover,
+    #nimini-mobile-menu-items a:focus-visible {
+        color: #fff;
+        outline: none;
+    }
+
+    html.dark #nimini-mobile-menu-items,
+    html.dark #nimini-mobile-menu-items a,
+    html.dark #nimini-mobile-menu-items a:hover,
+    html.dark #nimini-mobile-menu-items a:focus-visible {
+        color: #0E1116;
+    }
+
+    html.dark #nimini-mobile-menu-items a {
+        border-bottom-color: rgba(14, 17, 22, 0.32);
+    }
+
+    #nimini-mobile-menu-items .menu-item-has-children > a::after,
+    #nimini-mobile-menu-items .page_item_has_children > a::after {
+        content: "\203A";
+        display: inline-flex;
+        flex: 0 0 auto;
+        width: 1.75rem;
+        height: 1.75rem;
+        align-items: center;
+        justify-content: center;
+        margin-left: 1rem;
+        border: 0;
+        color: currentColor;
+        font-size: 2.2rem;
+        font-weight: 500;
+        line-height: 1;
+        opacity: 0.82;
+        transform: rotate(90deg);
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    #nimini-mobile-menu-items .menu-item-has-children.is-submenu-open > a::after,
+    #nimini-mobile-menu-items .page_item_has_children.is-submenu-open > a::after {
+        opacity: 1;
+        transform: rotate(-90deg);
+    }
+
+    #nimini-mobile-menu-items .sub-menu {
+        margin: 0.75rem 0 1rem;
+        padding-left: 1.1rem;
+        border-left-color: rgba(255, 255, 255, 0.38);
+    }
+
+    #nimini-mobile-menu-items .sub-menu a {
+        border-bottom: 0;
+        font-size: clamp(1.15rem, 4.6vw, 1.55rem);
+        font-weight: 500;
+        line-height: 1.2;
+        padding: 0.45rem 0;
+        text-transform: uppercase;
+    }
+
+    html.dark #nimini-mobile-menu-items .sub-menu {
+        border-left-color: rgba(14, 17, 22, 0.32);
     }
 
     .nimini-project-frame {
@@ -248,10 +1293,125 @@ html {
     }
 }
 
+@media (min-width: 640px) {
+    .nimini-home .nimini-project-slide {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .nimini-home .nimini-home-hero-model {
+        min-height: 500px;
+    }
+
+    .nimini-service-art {
+        width: min(34vw, 300px);
+        margin-bottom: 0;
+    }
+
+    .nimini-service-copy {
+        margin: 0;
+        text-align: left;
+    }
+
+    .nimini-service-description {
+        text-align: inherit;
+        text-align-last: auto;
+    }
+
+    .nimini-teenused-row {
+        margin-bottom: 7rem;
+    }
+}
+
 @media (min-width: 1024px) {
+    .nimini-teenused-main[class] {
+        max-width: none;
+        margin-right: 8rem;
+        margin-left: 8rem;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .nimini-home .nimini-home-hero-inner {
+        min-height: 760px;
+    }
+
+    .nimini-home .nimini-home-hero-copy {
+        justify-self: start;
+        text-align: left;
+    }
+
+    .nimini-home .nimini-home-hero-model {
+        min-height: 780px;
+    }
+
     .nimini-project-row {
         grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
         gap: 4rem;
+    }
+
+    .nimini-teenused-row.flex-col,
+    .nimini-teenused-row--reverse.flex-col {
+        flex-direction: row;
+        margin-top: 3rem;
+        margin-bottom: 9rem;
+    }
+
+    .nimini-teenused-row.gap-8 {
+        gap: 0;
+    }
+
+    .nimini-teenused-row--reverse.flex-col {
+        flex-direction: row-reverse;
+    }
+
+    .nimini-teenused-copy.w-full {
+        width: 50%;
+    }
+
+    .nimini-teenused-copy.max-w-3xl {
+        max-width: none;
+    }
+
+    .nimini-teenused-copy {
+        padding: 1rem;
+    }
+
+    .nimini-teenused-service-art {
+        width: 50%;
+        height: 300px;
+        aspect-ratio: auto;
+        margin: 0 0 0 3rem;
+    }
+
+    .nimini-teenused-row--reverse .nimini-teenused-service-art {
+        margin-left: 7rem;
+    }
+
+    .nimini-teenused-service-vector {
+        inset: auto;
+        top: 0;
+        left: 0;
+        width: 350px;
+        height: 350px;
+    }
+
+    .nimini-teenused-service-vector--offset {
+        left: 4rem;
+    }
+
+    .nimini-teenused-service-image {
+        top: 4rem;
+        left: 5rem;
+        width: 250px;
+        height: 250px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .nimini-home .nimini-home-hero-model {
+        min-height: 860px;
     }
 }
 
@@ -297,12 +1457,12 @@ html {
     text-align: right;
 }
 
-.nav-next img.attachment-thumbnail.wp-post-image { 
+.nav-next img.attachment-thumbnail.wp-post-image {
     height: 300px;
     width: 350px;
     border-radius: 20px;
     float: right;
-    padding-top: 15px;
+    margin-top: 15px;
   }
 
 .nav-previous img.attachment-thumbnail.wp-post-image {
@@ -310,7 +1470,7 @@ html {
     width: 350px;
     border-radius: 20px;
     float: left;
-    padding-top: 15px;
+    margin-top: 15px;
 }
 
 img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image {
@@ -326,39 +1486,219 @@ img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image:hover {
 
 /* Image size for the main image on single posts */
 
-.blog-image img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image {
-    max-width: 100%; 
-    height: 300px;
-    max-width: none;
-    object-fit: cover;
-    border-radius: 25px;
-  
+.blog-image {
+    width: 100%;
 }
 
-/* Media query for blog post image */
-@media only screen 
-   and (min-width : 1600px) {
-    .blog-image img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image {
-        width: 1450px; 
-        height: 300px;
-        max-width: none;
-        object-fit: cover;
-        border-radius: 25px;
-      
-    }
-}
-@media only screen
-and (max-width: 375px) {
 .blog-image img.attachment-post-thumbnail.size-post-thumbnail.wp-post-image {
-    width: 300px; 
+    width: 100%;
     height: 300px;
-    max-width: none;
     object-fit: cover;
     border-radius: 25px;
-  
-    }
 }
 
+
+/* Project card — device mockup frames */
+
+.nimini-mockup-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.75rem 0.25rem 0;
+    margin-top: 1.25rem;
+    overflow: visible;
+}
+
+/* Phone — left, rotated, in front */
+.nimini-mockup-phone {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    width: 38%;
+    margin-right: -5%;
+    background: #111318;
+    border: 2.5px solid rgba(255, 255, 255, 0.13);
+    border-radius: 26px;
+    padding: 10px 6px 6px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38);
+    transform: rotate(-9deg) translateY(8px);
+    transition: transform 480ms cubic-bezier(0.34, 1.4, 0.64, 1),
+                box-shadow 480ms ease;
+}
+
+.nimini-mockup-phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 16px;
+    background: #111318;
+    border-radius: 0 0 10px 10px;
+    z-index: 3;
+}
+
+.nimini-mockup-phone-screen {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 9 / 19;
+    background: #fff;
+}
+
+.nimini-mockup-phone-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+/* Desktop / iMac — right, behind */
+.nimini-mockup-desktop {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.nimini-mockup-desktop-monitor {
+    background: #111318;
+    border: 2.5px solid rgba(255, 255, 255, 0.13);
+    border-radius: 12px 12px 8px 8px;
+    padding: 7px 7px 3px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.30);
+    transform: scale(1);
+    transform-origin: center bottom;
+    transition: transform 480ms cubic-bezier(0.34, 1.4, 0.64, 1),
+                box-shadow 480ms ease;
+}
+
+.nimini-mockup-desktop-screen {
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #fff;
+}
+
+.nimini-mockup-desktop-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.nimini-mockup-desktop-chin {
+    height: 7px;
+    background: #1c1f26;
+    border-radius: 0 0 7px 7px;
+    margin: 0 -1px -1px;
+}
+
+.nimini-mockup-desktop-stand {
+    width: 22%;
+    height: 15px;
+    background: #242730;
+    margin: 0 auto;
+    clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+}
+
+.nimini-mockup-desktop-base {
+    width: 42%;
+    height: 5px;
+    background: #1c1f26;
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+/* Card hover — phone straightens, desktop zooms */
+.nimini-project-slide:hover .nimini-mockup-phone {
+    transform: rotate(-1deg) translateY(2px);
+    box-shadow: 0 26px 52px rgba(0, 0, 0, 0.45);
+}
+
+.nimini-project-slide:hover .nimini-mockup-desktop-monitor {
+    transform: scale(1.06);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+}
+
+/* Desktop only — no phone */
+.nimini-mockup-wrap--desktop-only {
+    padding: 1.25rem 0 0;
+    justify-content: center;
+}
+
+.nimini-mockup-wrap--desktop-only .nimini-mockup-desktop {
+    flex: unset;
+    width: 100%;
+}
+
+.nimini-project-slide {
+    position: relative;
+}
+
+.nimini-project-card-cta {
+    position: absolute;
+    top: -6rem;
+    left: 0;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: color 220ms ease, opacity 220ms ease, transform 220ms ease;
+    white-space: nowrap;
+}
+
+.nimini-mockup-desktop > .nimini-project-card-cta {
+    right: clamp(0.25rem, 3vw, 1.75rem);
+    left: auto;
+}
+
+.nimini-project-card-cta--card {
+    top: 1.5rem;
+    left: 1.5rem;
+    right: auto;
+}
+
+.nimini-project-slide:hover .nimini-project-card-cta,
+.nimini-project-slide:focus-within .nimini-project-card-cta {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nimini-project-card-cta:hover,
+.nimini-project-card-cta:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.35rem;
+    outline: none;
+}
+
+html.dark .nimini-project-card-cta,
+html.dark .nimini-project-card-cta:hover,
+html.dark .nimini-project-card-cta:focus-visible {
+    color: #0E1116;
+}
+
+/* Phone only — no desktop */
+.nimini-mockup-wrap--phone-only {
+    justify-content: center;
+}
+
+.nimini-mockup-wrap--phone-only .nimini-mockup-phone {
+    width: 52%;
+    margin-right: 0;
+    transform: none;
+}
 
 /* Styles for 3d Model */
 
@@ -371,41 +1711,257 @@ and (max-width: 375px) {
 
 
 
+.nimini-teenused-stack {
+    padding-top: 11rem;
+}
+
+.nimini-teenused-stack-heading {
+    font-size: 1.875rem;
+    line-height: 1.15;
+}
+
+.nimini-teenused-stack-copy {
+    padding-bottom: 3rem;
+}
+
 /* Style the main tab content and icon area */
 .tabs-main-content {
     display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
 }
 
 .tabs-main-content .text-content {
-    width: 60%;
+    width: 100%;
+    max-width: 44rem;
 }
 
 .tabs-main-content .icon-content {
-    width: 35%;
+    width: 100%;
     text-align: center;
+}
+
+.tabs-main-content .icon-content img {
+    width: min(38vw, 150px);
+    margin: 0 auto;
+}
+
+.nimini-teenused-stack {
+    background-color: #A36DBE;
+    margin-bottom: 0;
 }
 
 /* Styling for the teenused page, in the bottom for the icons and text of tech stack. Style the icon list below */
 .icon-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+    justify-items: center;
     list-style: none;
-    padding: 0;
+    padding: 0 0 2.5rem;
 }
 
 .icon-list li {
-    flex: 1 1 calc(16.66% - 10px); /* Adjust the percentage to make sure there are 6 columns */
-    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0;
+    min-height: clamp(7rem, 20vw, 9.5rem);
+    padding: 0.5rem 0 1.75rem;
     text-align: center;
-    
+}
+
+.nimini-stack-icon-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: clamp(5.75rem, 18vw, 9rem);
+    min-height: clamp(6.75rem, 19vw, 10rem);
+    gap: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.nimini-stack-icon-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.5rem;
+    border-radius: 0.75rem;
+}
+
+.nimini-stack-icon-frame {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: clamp(52px, 12vw, 90px);
+    height: clamp(52px, 12vw, 90px);
+    overflow: hidden;
 }
 
 .icon-list li img {
-    max-width: 100%;
-    cursor: pointer;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+}
+
+.nimini-stack-icon-label {
+    min-height: 1.25em;
+    color: #fff;
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    font-weight: 700;
+    line-height: 1.15;
+    opacity: 0;
+    text-transform: uppercase;
+    transition: opacity 160ms ease;
+}
+
+html.dark .nimini-stack-icon-label {
+    color: #0E1116;
+}
+
+.nimini-stack-icon-button:hover .nimini-stack-icon-label,
+.nimini-stack-icon-button:focus-visible .nimini-stack-icon-label {
+    opacity: 1;
+}
+
+@media (min-width: 640px) {
+    .nimini-teenused-stack-heading {
+        font-size: 2.25rem;
+    }
+
+    .icon-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .nimini-teenused-service-art {
+        width: min(42vw, 340px);
+    }
+
+    .nimini-teenused-stack {
+        padding-top: 15rem;
+    }
+
+    .nimini-teenused-stack-copy {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nimini-teenused-service-art {
+        width: 50%;
+        height: 300px;
+        aspect-ratio: auto;
+        margin: 0 0 0 3rem;
+    }
+
+    .nimini-teenused-row--reverse .nimini-teenused-service-art {
+        margin-left: 7rem;
+    }
+
+    .nimini-teenused-service-vector {
+        inset: auto;
+        top: 0;
+        left: 0;
+        width: 350px;
+        height: 350px;
+    }
+
+    .nimini-teenused-service-vector--offset {
+        left: 4rem;
+    }
+
+    .nimini-teenused-service-image {
+        top: 4rem;
+        left: 5rem;
+        width: 250px;
+        height: 250px;
+    }
+
+    .nimini-teenused-stack[class] {
+        padding-top: 18.75rem;
+        padding-right: 8rem;
+        padding-left: 8rem;
+    }
+
+    .nimini-teenused-stack > .mx-auto {
+        max-width: none;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .nimini-teenused-stack-heading {
+        font-size: 3.75rem;
+        line-height: 1;
+    }
+
+    .nimini-teenused-stack-copy.text-sm {
+        padding-bottom: 5rem;
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+    }
+
+    .tabs-main-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+        margin-bottom: 20px;
+    }
+
+    .tabs-main-content .text-content {
+        width: 60%;
+        max-width: none;
+    }
+
+    .tabs-main-content .icon-content {
+        width: 35%;
+    }
+
+    .tabs-main-content .icon-content img {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .icon-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        row-gap: 2rem;
+        column-gap: 0;
+        padding-bottom: 3rem;
+    }
+
+    .icon-list li {
+        flex: 1 1 calc(16.66% - 10px);
+        margin: 5px;
+        min-height: 11rem;
+        padding: 0.75rem 0 2rem;
+    }
+
+    .nimini-stack-icon-button {
+        width: 9.5rem;
+        min-height: 10.5rem;
+        padding: 0.5rem 0.75rem 1rem;
+    }
+
+    .nimini-stack-icon-frame {
+        width: 7.5rem;
+        height: 7.5rem;
+    }
+
+    .nimini-stack-icon-label {
+        font-size: 0.95rem;
+    }
 }
 
 /* Single teenused template */

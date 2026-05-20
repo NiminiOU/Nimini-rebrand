@@ -30,10 +30,10 @@ $typing_words = $typing_words ? $typing_words : $default_words;
 
 $hero_prefix = nimini_custom_home_option_text( 'nimini_home_hero_prefix', __( 'Me teeme', 'nimini-custom' ) );
 
-$screen_image = function_exists( 'get_field' ) ? get_field( 'nimini_home_laptop_screen', 'option' ) : '';
-$screen_url   = nimini_custom_home_image_url( $screen_image, get_template_directory_uri() . '/images/nimini-screenshot.png' );
-$model_path   = get_template_directory() . '/images/models/macbook_pro_m3_16_inch_2024.glb';
-$model_url    = file_exists( $model_path ) ? get_template_directory_uri() . '/images/models/macbook_pro_m3_16_inch_2024.glb' : '';
+$screen_image        = function_exists( 'get_field' ) ? get_field( 'nimini_home_laptop_screen', 'option' ) : '';
+$default_screen_url  = nimini_custom_asset_url( 'assets/images/nimini-screenshot.png', 'images/nimini-screenshot.png' );
+$screen_url          = nimini_custom_home_image_url( $screen_image, $default_screen_url );
+$model_url           = nimini_custom_asset_url( 'assets/models/macbook_pro_m3_16_inch_2024.glb', 'images/models/macbook_pro_m3_16_inch_2024.glb' );
 
 $projects_heading = nimini_custom_home_option_text( 'nimini_home_projects_heading', __( 'Meie tehtud tööd', 'nimini-custom' ) );
 $services_heading = nimini_custom_home_option_text( 'nimini_home_services_heading', __( 'Teenused', 'nimini-custom' ) );
@@ -79,31 +79,43 @@ if ( empty( $service_ids ) ) {
 	$service_ids = $service_query->posts;
 }
 
-$testimonials = function_exists( 'get_field' ) ? get_field( 'nimini_home_testimonials', 'option' ) : array();
+$testimonials = array();
 
-if ( empty( $testimonials ) || ! is_array( $testimonials ) ) {
-	$testimonials = array(
-		array(
-			'name'  => __( 'Tiiu Vilbrant', 'nimini-custom' ),
-			'quote' => __( 'Meil on äärmiselt hea meel, et alustasime koostööd Niminiga. Meie tööd ristusid Eesti Turismis ja Recifirmade Liidu projektides ning igal hetkel oli tulemus täpne, läbimõeldud ja soe.', 'nimini-custom' ),
-			'image' => get_template_directory_uri() . '/images/Meist_inimene.png',
-		),
-		array(
-			'name'  => __( 'Merike Kadar', 'nimini-custom' ),
-			'quote' => __( 'Nimini mõtleb kaasa, küsib õigeid küsimusi ja aitab ideed päriselt toimivaks digikogemuseks vormida.', 'nimini-custom' ),
-			'image' => get_template_directory_uri() . '/images/vaike-pilt.png',
-		),
-	);
+$klient_query = new WP_Query( array(
+	'post_type'      => 'klient',
+	'posts_per_page' => -1,
+	'post_status'    => 'publish',
+	'orderby'        => 'menu_order date',
+	'order'          => 'ASC',
+) );
+
+if ( $klient_query->have_posts() ) {
+	while ( $klient_query->have_posts() ) {
+		$klient_query->the_post();
+		$testimonials[] = array(
+			'name'  => get_the_title(),
+			'quote' => function_exists( 'get_field' ) ? (string) get_field( 'kliendi_tsitaat' ) : '',
+			'image' => has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'large' ) : '',
+		);
+	}
+	wp_reset_postdata();
+}
+
+if ( empty( $testimonials ) ) {
+	$option_testimonials = function_exists( 'get_field' ) ? get_field( 'nimini_home_testimonials', 'option' ) : array();
+	if ( is_array( $option_testimonials ) ) {
+		$testimonials = $option_testimonials;
+	}
 }
 
 get_header();
 ?>
 
 <main class="nimini-home bg-background text-must dark:bg-must dark:text-background">
-	<section class="nimini-home-hero relative overflow-hidden bg-secondary">
-		<div class="relative z-10 mx-auto grid min-h-[640px] max-w-[1900px] items-center gap-10 px-6 pb-28 pt-16 sm:px-10 md:min-h-[760px] lg:grid-cols-[0.86fr_1.14fr] lg:px-16 lg:pb-36 lg:pt-12 xl:px-24">
-			<div class="max-w-4xl">
-				<h1 class="text-4xl font-black uppercase leading-tight tracking-normal text-background sm:text-5xl lg:text-5xl xl:text-6xl">
+	<section class="nimini-home-hero relative overflow-visible bg-secondary">
+		<div class="nimini-home-hero-inner relative z-10 mx-auto grid max-w-[1800px] items-center gap-10 px-6 pb-28 pt-6 sm:px-10 md:pt-8 lg:grid-cols-[0.65fr_1.35fr] lg:px-16 lg:pb-36 lg:pt-4 xl:px-24">
+				<div class="nimini-home-hero-copy max-w-[425px] lg:self-center">
+				<h1 class="text-4xl font-black uppercase leading-tight tracking-normal text-background dark:text-must sm:text-5xl lg:min-h-[180px] lg:text-5xl xl:min-h-[225px] xl:text-6xl">
 					<span class="nimini-hero-prefix"><?php echo esc_html( $hero_prefix ); ?></span>
 					<span
 						class="nimini-typed-word text-primary"
@@ -113,7 +125,7 @@ get_header();
 				</h1>
 			</div>
 
-			<div class="relative min-h-[420px] lg:-ml-12 lg:-mr-16 lg:min-h-[680px] xl:-ml-16 xl:-mr-24 xl:min-h-[760px]">
+			<div class="nimini-home-hero-model relative lg:-ml-12 lg:-mr-16 xl:-ml-16 xl:-mr-24">
 				<div
 					id="nimini-home-laptop"
 					class="absolute inset-0"
@@ -121,25 +133,24 @@ get_header();
 					data-screen-url="<?php echo esc_url( $screen_url ); ?>"
 					aria-label="<?php esc_attr_e( 'Nimini portfolio laptop preview', 'nimini-custom' ); ?>"
 				></div>
-				<img class="pointer-events-none absolute left-1/2 top-1/2 hidden max-w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-xl shadow-2xl" src="<?php echo esc_url( $screen_url ); ?>" alt="">
 			</div>
 		</div>
 
-		<div class="absolute bottom-[-1px] left-0 z-0 w-full text-background" aria-hidden="true">
+		<div class="absolute bottom-[-1px] left-0 z-0 w-full text-background dark:text-must" aria-hidden="true">
 			<svg class="block h-[110px] w-full md:h-[160px]" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
 				<path d="M0 124c76 18 151-46 231-82 84-38 172-7 277 34 109 42 230 86 395 46 111-27 198-67 310-34 97 29 145 78 227 44v88H0V124Z"/>
 			</svg>
 		</div>
 	</section>
 
-	<section class="py-16 md:py-24">
+	<section class="py-20 md:py-32">
 		<div class="mx-auto max-w-[1800px] px-6 sm:px-10 lg:px-16 xl:px-24">
-			<h2 class="text-center text-3xl font-black uppercase text-secondary md:text-5xl">
+			<h2 class="text-center text-3xl font-bold text-secondary md:text-5xl">
 				<?php echo esc_html( $projects_heading ); ?>
 			</h2>
 		</div>
 
-		<div class="nimini-carousel mt-8 md:mt-12" data-nimini-carousel>
+		<div class="nimini-carousel mt-10 md:mt-14" data-nimini-carousel>
 			<div class="nimini-carousel-track nimini-project-slider px-6 sm:px-10 lg:px-16 xl:px-24">
 				<?php foreach ( $project_ids as $project_id ) : ?>
 					<?php
@@ -149,25 +160,58 @@ get_header();
 						continue;
 					}
 
-					$project_title = function_exists( 'get_field' ) ? get_field( 'projekti_nimi', $project_id ) : '';
-					$project_title = $project_title ? $project_title : get_the_title( $project_id );
-					$project_text  = function_exists( 'get_field' ) ? get_field( 'projekti_kirjeldus', $project_id ) : '';
-					$project_text  = $project_text ? wp_trim_words( wp_strip_all_tags( $project_text ), 18, '...' ) : get_the_excerpt( $project_id );
+					$project_title   = function_exists( 'get_field' ) ? get_field( 'projekti_nimi', $project_id ) : '';
+					$project_title   = $project_title ? $project_title : get_the_title( $project_id );
+					$project_text    = function_exists( 'get_field' ) ? get_field( 'projekti_kirjeldus', $project_id ) : '';
+					$project_text    = $project_text ? wp_trim_words( wp_strip_all_tags( $project_text ), 18, '...' ) : get_the_excerpt( $project_id );
+					$mobile_img      = function_exists( 'get_field' ) ? get_field( 'projekti_mobiil_screenshot', $project_id ) : null;
+					$desktop_img     = function_exists( 'get_field' ) ? get_field( 'projekti_desktop_screenshot', $project_id ) : null;
+					$has_mockup      = ! empty( $mobile_img ) || ! empty( $desktop_img );
 					?>
-					<article class="nimini-project-slide shrink-0 rounded-3xl bg-secondary p-8 text-background shadow-xl">
-						<a href="<?php echo esc_url( get_permalink( $project_id ) ); ?>" class="block">
-							<h3 class="text-lg font-black uppercase"><?php echo esc_html( $project_title ); ?></h3>
-							<p class="mt-3 min-h-[3rem] max-w-xl text-sm font-light leading-relaxed">
-								<?php echo esc_html( $project_text ); ?>
-							</p>
-							<?php if ( has_post_thumbnail( $project_id ) ) : ?>
-								<?php echo get_the_post_thumbnail( $project_id, 'large', array( 'class' => 'mt-6 h-56 w-full rounded-md object-cover object-top md:h-72' ) ); ?>
-							<?php else : ?>
-								<div class="mt-6 grid h-56 place-items-center rounded-md border border-background/40 text-3xl font-black uppercase md:h-72">
-									<?php echo esc_html( $project_title ); ?>
-								</div>
-							<?php endif; ?>
-						</a>
+				<article class="nimini-project-slide flex shrink-0 flex-col rounded-3xl bg-secondary p-8 text-background shadow-xl dark:text-must">
+						<h3 class="text-lg font-black uppercase">
+							<a href="<?php echo esc_url( get_permalink( $project_id ) ); ?>" class="hover:underline">
+								<?php echo esc_html( $project_title ); ?>
+							</a>
+						</h3>
+						<p class="mt-3 min-h-[3rem] max-w-xl text-sm font-light leading-relaxed">
+							<?php echo esc_html( $project_text ); ?>
+						</p>
+
+						<?php if ( $has_mockup ) : ?>
+							<div class="nimini-mockup-wrap<?php echo ( ! $mobile_img ) ? ' nimini-mockup-wrap--desktop-only' : ''; ?><?php echo ( ! $desktop_img ) ? ' nimini-mockup-wrap--phone-only' : ''; ?>">
+								<?php if ( $mobile_img ) : ?>
+									<div class="nimini-mockup-phone">
+										<div class="nimini-mockup-phone-notch"></div>
+										<div class="nimini-mockup-phone-screen">
+											<img src="<?php echo esc_url( $mobile_img['url'] ); ?>" alt="<?php echo esc_attr( $mobile_img['alt'] ?: sprintf( __( '%s mobile', 'nimini-custom' ), $project_title ) ); ?>">
+										</div>
+									</div>
+								<?php endif; ?>
+								<?php if ( $desktop_img ) : ?>
+									<div class="nimini-mockup-desktop">
+										<div class="nimini-mockup-desktop-monitor">
+											<div class="nimini-mockup-desktop-screen">
+												<img src="<?php echo esc_url( $desktop_img['url'] ); ?>" alt="<?php echo esc_attr( $desktop_img['alt'] ?: sprintf( __( '%s desktop', 'nimini-custom' ), $project_title ) ); ?>">
+											</div>
+										</div>
+										<div class="nimini-mockup-desktop-chin"></div>
+										<div class="nimini-mockup-desktop-stand"></div>
+										<div class="nimini-mockup-desktop-base"></div>
+									</div>
+								<?php endif; ?>
+							</div>
+						<?php elseif ( has_post_thumbnail( $project_id ) ) : ?>
+							<?php echo get_the_post_thumbnail( $project_id, 'large', array( 'class' => 'mt-6 h-56 w-full rounded-md object-cover object-top md:h-72' ) ); ?>
+						<?php else : ?>
+							<div class="mt-6 grid h-56 place-items-center rounded-md border border-background/40 text-3xl font-black uppercase md:h-72">
+								<?php echo esc_html( $project_title ); ?>
+							</div>
+						<?php endif; ?>
+
+							<a href="<?php echo esc_url( get_permalink( $project_id ) ); ?>" class="nimini-home-project-link mt-6 inline-flex items-center gap-2 text-sm font-black text-background transition-colors hover:text-primary dark:text-must">
+								<?php esc_html_e( 'Vaata lähemalt', 'nimini-custom' ); ?> <span aria-hidden="true">→</span>
+							</a>
 					</article>
 				<?php endforeach; ?>
 			</div>
@@ -176,13 +220,13 @@ get_header();
 
 	<section class="py-10 md:py-20">
 		<div class="mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-16">
-			<h2 class="text-center text-3xl font-black uppercase text-secondary md:text-5xl">
+			<h2 class="text-center text-3xl font-bold text-secondary md:text-5xl">
 				<?php echo esc_html( $services_heading ); ?>
 			</h2>
 
-			<div class="nimini-carousel mt-12" data-nimini-carousel>
-				<div class="nimini-carousel-track nimini-services-slider">
-					<?php foreach ( $service_ids as $service_id ) : ?>
+				<div class="nimini-carousel mt-12" data-nimini-carousel>
+					<div class="nimini-carousel-track nimini-services-slider">
+						<?php foreach ( $service_ids as $service_id ) : ?>
 						<?php
 						$service_id = nimini_custom_translate_post_id( $service_id );
 
@@ -199,12 +243,14 @@ get_header();
 						?>
 						<article class="nimini-service-slide grid shrink-0 items-center gap-10 md:grid-cols-2 md:gap-16">
 							<div class="flex justify-center">
-								<div class="nimini-service-icon-wrap">
-									<img src="<?php echo esc_url( $service_image ); ?>" alt="" class="h-full w-full object-contain">
+								<div class="nimini-service-art">
+									<img src="<?php echo esc_url( get_template_directory_uri() . '/images/Vector.svg' ); ?>" class="nimini-service-art-vector nimini-service-art-vector--base" alt="">
+									<img src="<?php echo esc_url( get_template_directory_uri() . '/images/Vector-2.svg' ); ?>" class="nimini-service-art-vector nimini-service-art-vector--offset" alt="">
+									<img src="<?php echo esc_url( $service_image ); ?>" alt="<?php echo esc_attr( $service_name ); ?>" class="nimini-service-art-image">
 								</div>
 							</div>
-							<div>
-								<p class="text-base font-light leading-relaxed text-must dark:text-background md:text-lg">
+								<div class="nimini-service-copy">
+									<p class="nimini-service-description text-base font-light leading-relaxed text-must dark:text-background md:text-lg">
 									<strong class="font-black text-secondary"><?php echo esc_html( $service_name ); ?></strong>
 									<?php echo esc_html( wp_trim_words( wp_strip_all_tags( $service_text ), 62, '...' ) ); ?>
 								</p>
@@ -217,10 +263,10 @@ get_header();
 								</a>
 							</div>
 						</article>
-					<?php endforeach; ?>
-				</div>
+						<?php endforeach; ?>
+					</div>
 
-				<div class="mt-10 flex justify-center gap-8">
+					<div class="mt-10 flex justify-center gap-8">
 					<button class="nimini-carousel-prev text-5xl text-secondary transition-colors hover:text-primary" type="button" aria-label="<?php esc_attr_e( 'Previous service', 'nimini-custom' ); ?>">‹</button>
 					<button class="nimini-carousel-next text-5xl text-secondary transition-colors hover:text-primary" type="button" aria-label="<?php esc_attr_e( 'Next service', 'nimini-custom' ); ?>">›</button>
 				</div>
@@ -228,35 +274,44 @@ get_header();
 		</div>
 	</section>
 
-	<section class="nimini-testimonials relative mt-8 overflow-hidden bg-secondary pb-24 pt-36 text-background md:pb-32 md:pt-44">
-		<div class="absolute left-0 top-[-1px] w-full text-background" aria-hidden="true">
+	<section class="nimini-testimonials relative mt-8 overflow-hidden bg-secondary pb-24 pt-36 text-background dark:text-must md:pb-32 md:pt-44">
+		<div class="absolute left-0 top-[-1px] w-full text-background dark:text-must" aria-hidden="true">
 			<svg class="block h-[110px] w-full md:h-[150px]" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
 				<path d="M0 28c85-48 151 21 229 45 108 33 263-10 428-42 123-24 203 5 299 39 92 32 162 48 247 5 112-57 164-74 237-22V0H0v28Z"/>
 			</svg>
 		</div>
 
 		<div class="relative mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-16">
-			<h2 class="text-center text-3xl font-black uppercase md:text-5xl">
+			<h2 class="text-center text-3xl font-bold md:text-5xl">
 				<?php echo esc_html( $testimonials_heading ); ?>
 			</h2>
 
-			<div class="mt-16 grid gap-16 md:grid-cols-2 md:gap-24">
-				<?php foreach ( $testimonials as $testimonial_index => $testimonial ) : ?>
-					<?php
-					$testimonial_name = ! empty( $testimonial['name'] ) ? nimini_custom_translate_home_string( $testimonial['name'], 'Testimonial name ' . ( $testimonial_index + 1 ) ) : '';
-					$testimonial_quote = ! empty( $testimonial['quote'] ) ? nimini_custom_translate_home_string( $testimonial['quote'], 'Testimonial quote ' . ( $testimonial_index + 1 ) ) : '';
-					$testimonial_image = ! empty( $testimonial['image'] ) ? nimini_custom_home_image_url( $testimonial['image'] ) : get_template_directory_uri() . '/images/Meist_inimene.png';
-					?>
-					<article class="nimini-testimonial-card mx-auto max-w-xl text-center">
-						<?php if ( $testimonial_image ) : ?>
-							<img src="<?php echo esc_url( $testimonial_image ); ?>" alt="<?php echo esc_attr( $testimonial_name ); ?>" class="nimini-testimonial-image mx-auto h-64 w-64 object-cover grayscale">
-						<?php endif; ?>
-						<h3 class="mt-8 text-lg font-black uppercase"><?php echo esc_html( $testimonial_name ); ?></h3>
-						<p class="mt-6 text-base font-light leading-relaxed">
-							<?php echo esc_html( $testimonial_quote ); ?>
-						</p>
-					</article>
-				<?php endforeach; ?>
+			<div class="nimini-carousel mt-16" data-nimini-carousel data-nimini-autoplay="7000">
+				<div class="nimini-carousel-track nimini-testimonials-slider">
+					<?php foreach ( $testimonials as $testimonial_index => $testimonial ) : ?>
+						<?php
+						$testimonial_name = ! empty( $testimonial['name'] ) ? nimini_custom_translate_home_string( $testimonial['name'], 'Testimonial name ' . ( $testimonial_index + 1 ) ) : '';
+						$testimonial_quote = ! empty( $testimonial['quote'] ) ? nimini_custom_translate_home_string( $testimonial['quote'], 'Testimonial quote ' . ( $testimonial_index + 1 ) ) : '';
+						$testimonial_image = ! empty( $testimonial['image'] ) ? nimini_custom_home_image_url( $testimonial['image'] ) : get_template_directory_uri() . '/images/Meist_inimene.png';
+						?>
+						<article class="nimini-testimonial-slide nimini-testimonial-card text-center">
+							<?php if ( $testimonial_image ) : ?>
+								<img src="<?php echo esc_url( $testimonial_image ); ?>" alt="<?php echo esc_attr( $testimonial_name ); ?>" class="nimini-testimonial-image mx-auto h-64 w-64 object-cover">
+							<?php endif; ?>
+							<h3 class="mt-8 text-lg font-black uppercase"><?php echo esc_html( $testimonial_name ); ?></h3>
+							<p class="mt-6 text-base font-light leading-relaxed">
+								<?php echo esc_html( $testimonial_quote ); ?>
+							</p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+
+				<?php if ( count( $testimonials ) > 2 ) : ?>
+					<div class="mt-10 flex justify-center gap-8">
+						<button class="nimini-carousel-prev text-5xl text-background transition-colors hover:text-primary dark:text-must" type="button" aria-label="<?php esc_attr_e( 'Previous testimonial', 'nimini-custom' ); ?>">‹</button>
+						<button class="nimini-carousel-next text-5xl text-background transition-colors hover:text-primary dark:text-must" type="button" aria-label="<?php esc_attr_e( 'Next testimonial', 'nimini-custom' ); ?>">›</button>
+					</div>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>

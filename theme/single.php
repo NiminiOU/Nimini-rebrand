@@ -33,8 +33,8 @@ get_header();
                     // Previous/next post navigation.
                     the_post_navigation( array(
                         'class' => 'post-nav',
-                        'prev_text' => '<span class="align-center font-serif pb-4 text-secondary"><i class="fa-solid fa-arrow-left"></i> Previous Post </span> <div class="flex flex-col justify-center"><div class="">'.get_the_post_thumbnail( get_previous_post(), 'thumbnail' ).'</div><div class="text-left pt-3 font-serif text-2xl font-semibold dark:text-background">'.get_previous_post_link( '%title' ).'</div></div>',
-                        'next_text' => '<span class="font-serif pb-4 text-secondary">Next Post <i class="fa-solid fa-arrow-right"></i></span> <div class="flex flex-col justify-center"><div class="">'.get_the_post_thumbnail( get_next_post(), 'thumbnail' ).'</div><div class="text-right pt-3 font-serif text-2xl font-semibold dark:text-background">'.get_next_post_link( '%title' ).'</div></div>',
+                        'prev_text' => '<span class="align-center font-serif pb-4 text-secondary"><i class="fa-solid fa-arrow-left"></i> ' . esc_html__( 'Previous Post', 'nimini-custom' ) . ' </span> <div class="flex flex-col justify-center"><div class="">'.get_the_post_thumbnail( get_previous_post(), 'thumbnail' ).'</div><div class="text-left pt-3 font-serif text-2xl font-semibold dark:text-background">'.get_previous_post_link( '%title' ).'</div></div>',
+                        'next_text' => '<span class="font-serif pb-4 text-secondary">' . esc_html__( 'Next Post', 'nimini-custom' ) . ' <i class="fa-solid fa-arrow-right"></i></span> <div class="flex flex-col justify-center"><div class="">'.get_the_post_thumbnail( get_next_post(), 'thumbnail' ).'</div><div class="text-right pt-3 font-serif text-2xl font-semibold dark:text-background">'.get_next_post_link( '%title' ).'</div></div>',
                     ));
                 }
 

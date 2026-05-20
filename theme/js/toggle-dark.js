@@ -1,40 +1,88 @@
-function syncDarkModeToggle() {
-  const html = document.documentElement;
-  const toggle = document.getElementById('darkModeToggle');
-  const toggleSwitch = document.getElementById('toggleSwitch');
-  const sunIcon = document.getElementById('sunIcon');
-  const moonIcon = document.getElementById('moonIcon');
-  const isDark = html.classList.contains('dark');
+(function () {
+  const storageKey = 'theme';
+  const mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  if (toggle) {
-    toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  function getStoredTheme() {
+    try {
+      return window.localStorage.getItem(storageKey);
+    } catch (error) {
+      return null;
+    }
   }
 
-  if (toggleSwitch) {
-    toggleSwitch.classList.toggle('is-dark', isDark);
+  function setStoredTheme(theme) {
+    try {
+      window.localStorage.setItem(storageKey, theme);
+    } catch (error) {
+      // The visual state still updates when storage is unavailable.
+    }
   }
 
-  if (sunIcon && moonIcon) {
-    sunIcon.classList.toggle('hidden', isDark);
-    moonIcon.classList.toggle('hidden', !isDark);
+  function getPreferredTheme() {
+    const storedTheme = getStoredTheme();
+
+    if (storedTheme === 'dark' || storedTheme === 'light') {
+      return storedTheme;
+    }
+
+    return mediaQuery && mediaQuery.matches ? 'dark' : 'light';
   }
-}
 
-function toggleDarkMode() {
-  const html = document.documentElement;
-  const isDark = html.classList.toggle('dark');
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
 
-  localStorage.theme = isDark ? 'dark' : 'light';
-  syncDarkModeToggle();
-}
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  }
 
-if (
-  localStorage.theme === 'dark' ||
-  ( ! ( 'theme' in localStorage ) && window.matchMedia( '(prefers-color-scheme: dark)' ).matches )
-) {
-  document.documentElement.classList.add('dark');
-} else {
-  document.documentElement.classList.remove('dark');
-}
+  function syncDarkModeToggle() {
+    const isDark = document.documentElement.classList.contains('dark');
 
-document.addEventListener('DOMContentLoaded', syncDarkModeToggle);
+    document.querySelectorAll('[data-dark-mode-toggle], #darkModeToggle').forEach((toggle) => {
+      toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-dark-mode-switch], #toggleSwitch').forEach((toggleSwitch) => {
+      toggleSwitch.classList.toggle('is-dark', isDark);
+    });
+
+    document.querySelectorAll('[data-dark-mode-sun], #sunIcon').forEach((sunIcon) => {
+      sunIcon.classList.toggle('hidden', isDark);
+    });
+
+    document.querySelectorAll('[data-dark-mode-moon], #moonIcon').forEach((moonIcon) => {
+      moonIcon.classList.toggle('hidden', !isDark);
+    });
+
+    document.querySelectorAll('[data-dark-mode-label]').forEach((label) => {
+      label.textContent = isDark ? label.dataset.lightText : label.dataset.darkText;
+    });
+  }
+
+  window.toggleDarkMode = function toggleDarkMode() {
+    const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+
+    applyTheme(nextTheme);
+    setStoredTheme(nextTheme);
+    syncDarkModeToggle();
+  };
+
+  applyTheme(getPreferredTheme());
+
+  if (mediaQuery) {
+    const syncSystemTheme = function () {
+      if (!getStoredTheme()) {
+        applyTheme(getPreferredTheme());
+        syncDarkModeToggle();
+      }
+    };
+
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', syncSystemTheme);
+    } else if (mediaQuery.addListener) {
+      mediaQuery.addListener(syncSystemTheme);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', syncDarkModeToggle);
+})();

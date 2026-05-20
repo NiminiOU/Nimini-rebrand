@@ -1,0 +1,27 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">projekt</custom-type>
+		<custom-type translate="1">teenus</custom-type>
+		<custom-type translate="1">tootaja</custom-type>
+		<custom-type translate="1">klient</custom-type>
+	</custom-types>
+	<custom-fields>
+		<custom-field action="translate">projekti_nimi</custom-field>
+		<custom-field action="translate">projekti_kirjeldus</custom-field>
+		<custom-field action="copy" type="post-ids" sub-type="attachment">projekti_mobiil_screenshot</custom-field>
+		<custom-field action="copy" type="post-ids" sub-type="attachment">projekti_desktop_screenshot</custom-field>
+
+		<custom-field action="translate">teenuse_nimi</custom-field>
+		<custom-field action="translate">teenuse_kirjeldus</custom-field>
+		<custom-field action="translate">teenuse_hind</custom-field>
+		<custom-field action="translate">kodulehe_tegemise_punktid</custom-field>
+		<custom-field action="copy" type="post-ids" sub-type="projekt">teenuse_projekt</custom-field>
+
+		<custom-field action="translate">ametinimetus</custom-field>
+		<custom-field action="translate">kirjeldus</custom-field>
+		<custom-field action="copy">meiliaadress</custom-field>
+		<custom-field action="copy" type="post-ids" sub-type="attachment">pilt</custom-field>
+
+		<custom-field action="translate">kliendi_tsitaat</custom-field>
+	</custom-fields>
+</wpml-config>

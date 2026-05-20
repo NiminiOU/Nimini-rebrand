@@ -3,12 +3,23 @@
 Template Name: 3D Model Template
 */
 
+$nimini_3d_model_url  = nimini_custom_asset_url( 'assets/models/my_laptop.glb', 'images/my_laptop.glb' );
+$nimini_3d_screen_url = nimini_custom_asset_url( 'assets/images/nimini-screenshot.png', 'images/nimini-screenshot.png' );
+
 get_header(); ?>
 
 <canvas id="model-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const modelUrl = <?php echo wp_json_encode( $nimini_3d_model_url ); ?>;
+    const screenTextureUrl = <?php echo wp_json_encode( $nimini_3d_screen_url ); ?>;
+
+    if (!modelUrl) {
+        console.error('Nimini 3D model asset is unavailable.');
+        return;
+    }
+
     // Ensure THREE and necessary modules are available
     if (typeof THREE === 'undefined' || typeof THREE.GLTFLoader === 'undefined' || typeof THREE.OrbitControls === 'undefined') {
         console.error('Required scripts are not defined.');
@@ -50,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Load the GLB model
     const loader = new THREE.GLTFLoader();
-    loader.load('<?php echo get_template_directory_uri(); ?>/images/my_laptop.glb', function(gltf) {
+    loader.load(modelUrl, function(gltf) {
         const model = gltf.scene;
         scene.add(model);
 
@@ -61,11 +72,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Load the custom screenshot texture
         const textureLoader = new THREE.TextureLoader();
-        const screenTexture = textureLoader.load('<?php echo get_template_directory_uri(); ?>/images/nimini-screenshot.png');
+        const screenTexture = screenTextureUrl ? textureLoader.load(screenTextureUrl) : null;
 
         // Find the screen mesh and apply the texture
         model.traverse(function(node) {
-            if (node.isMesh && node.name === 'screen_mesh_name') { // Replace 'screen_mesh_name' with the actual name of the screen mesh in your model
+            if (screenTexture && node.isMesh && node.name === 'screen_mesh_name') { // Replace 'screen_mesh_name' with the actual name of the screen mesh in your model
                 node.material.map = screenTexture;
                 node.material.needsUpdate = true;
             }

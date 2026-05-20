@@ -61,7 +61,7 @@
 </article><!-- #post-${ID} -->
 
 <section class="mx-10 lg:mx-16">
-    <h1 class="font-bold text-secondary text-xl text-center md:text-2xl lg:text-5xl pb-12">Meie tehtud tööd</h1>
+    <h1 class="font-bold text-secondary text-xl text-center md:text-2xl lg:text-5xl pb-12"><?php esc_html_e( 'Meie tehtud tööd', 'nimini-custom' ); ?></h1>
     <div>
     <?php 
 // Fetch the current service post ID (teenused post type)
@@ -78,7 +78,7 @@ if ($projects):
 
     foreach ($projects as $project):
         // Get the project ID
-        $project_id = $project->ID;
+        $project_id = nimini_custom_translate_post_id( $project->ID );
 
         // Get the categories of the project
         $project_categories = get_the_terms($project_id, 'category'); // Assuming the taxonomy is 'category'
@@ -113,12 +113,12 @@ if ($projects):
                     echo '</div>';
                 } else {
                     echo '<div class="project-description text-gray-700 mb-4">';
-                    echo '<p>No description available.</p>';
+                    echo '<p>' . esc_html__( 'No description available.', 'nimini-custom' ) . '</p>';
                     echo '</div>';
                 }
 
                 // Display categories of the project
-                echo '<div class="project-categories mb-4"><strong>Meie tegime:</strong>';
+                echo '<div class="project-categories mb-4"><strong>' . esc_html__( 'Meie tegime:', 'nimini-custom' ) . '</strong>';
                 echo '<ul class="list-disc pl-5">';
                 foreach ($project_categories as $category) {
                     echo '<li>' . esc_html($category->name) . '</li>';
@@ -132,7 +132,7 @@ if ($projects):
                 if (has_post_thumbnail($project_id)) {
                     echo get_the_post_thumbnail($project_id, 'large', array('class' => 'rounded-lg'));
                 } else {
-                    echo '<p>No image available.</p>';
+                    echo '<p>' . esc_html__( 'No image available.', 'nimini-custom' ) . '</p>';
                 }
                 echo '</div>'; // Close the right column div
 
@@ -146,7 +146,7 @@ if ($projects):
 
     echo '</div>';
 else:
-    echo '<p>No projects associated with this service yet.</p>';
+    echo '<p>' . esc_html__( 'No projects associated with this service yet.', 'nimini-custom' ) . '</p>';
 endif;
 ?>
     </div>
@@ -154,131 +154,4 @@ endif;
 
 
 
-<section class="bg-no-repeat bg-cover bg-top z-10 pt-[300px] -mb-24 pb-12 px-16 md:px-32" style="background-image: url('<?php echo get_template_directory_uri(); ?>/images/svg/laine-teenused.svg');">
-    <div class="container">
-        <h2 class="font-extrabold text-background -mt-8 text-3xl text-center mb-8 md:text-4x lg:text-6xl">Mida me kasutame oma töös igapäevaselt?</h2>
-        <div class="prose font-light text-justify text-background pt-8 pb-6">
-            <!-- Add your content here -->
-        </div>
-        <div class="tabs-main-content">
-            <div class="text-content text-background prose font-thin pb-20 text-sm md:text-lg lg:text-2xl">Tailwind CSS on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-            Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!</div>
-            <div class="icon-content"><img id="main-icon" src="<?php echo get_template_directory_uri(); ?>/images/stackday/tailwindw.svg" data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/tailcol.svg" /></div>
-        </div>
-
-        <ul class="icon-list pb-16">
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/phpw.svg" 
-                     data-text="PHP on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/phpcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/phpw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/reactw.svg" 
-                     data-text="React on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/reactcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/reactw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/wordpressw.svg" 
-                     data-text="Wordpress on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/wordpresscol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/wordpressw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/adobew.svg" 
-                     data-text="Adobe on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/adobecol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/adobew.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/canvaw.svg" 
-                     data-text="Canva on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/canvacol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/canvaw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/tailwindw.svg" 
-                     data-text="Tailwind on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/tailcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/tailwindw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/elementorw.svg" 
-                     data-text="Elementor on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/elementorcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/elementorw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/mailchimpw.svg" 
-                     data-text="Mailchimp on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/mailchimpcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/mailchimpw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/metaw.svg" 
-                     data-text="Meta ehk Facebook on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/metacol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/metaw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/threejsw.svg" 
-                     data-text="Three.js on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/threejscol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/threejsw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/smailyw.svg" 
-                     data-text="Smaily on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/smailcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/smailyw.svg" />
-            </li>
-            <li class="py-4">
-                <img src="<?php echo get_template_directory_uri(); ?>/images/stackday/figmaw.svg" 
-                     data-text="Figma on tänapäeval muutunud ettevõtte visiitkaardiks ning alustalaks, mis sisaldab kliendi jaoks olulist infot. Strateegiline suhtlus kodulehel aitab ettevõtte turundusele kaasa, ühtlasi on ta üks tähtsaimaid ettevõttele kuuluvaid kanaleid.
-                     Meie jaoks Niminis sisaldab kodulehe loomine kindlas järjekorras astutud samme, mis põhinevad terviklikul arusaamal äriptrosessidest. Töötame välja Sinu vajadusi ja eripära arvestades Sulle sobivama ja hästi töötava kodulehe!" 
-                     data-hover="<?php echo get_template_directory_uri(); ?>/images/stackcolor/figcol.svg" 
-                     data-original="<?php echo get_template_directory_uri(); ?>/images/stackday/figmaw.svg" />
-            </li>
-            <!-- Add more icons as needed following the same pattern -->
-        </ul>
-
-        <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const icons = document.querySelectorAll('.icon-list li img');
-            const textContent = document.querySelector('.text-content');
-            const mainIcon = document.getElementById('main-icon');
-
-            icons.forEach(icon => {
-                icon.addEventListener('click', function () {
-                    // Change the text content
-                    textContent.innerHTML = this.getAttribute('data-text');
-
-                    // Change the main icon image
-                    mainIcon.src = this.getAttribute('data-original');
-                });
-
-                // Add hover effect to change icon image
-                icon.addEventListener('mouseover', function () {
-                    this.src = this.getAttribute('data-hover');
-                });
-
-                icon.addEventListener('mouseout', function () {
-                    this.src = this.getAttribute('data-original');
-                });
-            });
-        });
-        </script>
-    </div>
-</section>
+<?php get_template_part( 'template-parts/sections/services-stack' ); ?>

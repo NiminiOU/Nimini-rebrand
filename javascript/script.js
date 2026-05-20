@@ -33,7 +33,7 @@ function initTypingHero() {
 
 	const tick = () => {
 		const word = words[wordIndex];
-		target.textContent = word.slice(0, charIndex);
+		target.textContent = word.slice(0, charIndex).replace(/ /g, '\n');
 
 		if (!deleting && charIndex < word.length) {
 			charIndex += 1;
@@ -234,9 +234,9 @@ function createHeroLaptop(screenTexture) {
 
 	laptop.add(lid);
 
-	laptop.rotation.set(-0.04, -0.42, 0.025);
+	laptop.rotation.set(-0.02, -0.07, 0.01);
 	laptop.position.set(-0.44, 0.02, 0);
-	laptop.scale.setScalar(0.66);
+	laptop.scale.setScalar(0.72);
 
 	return {
 		group: laptop,
@@ -309,7 +309,7 @@ function normalizeImportedLaptop(root, texture) {
 	const maxAxis = Math.max(size.x, size.y, size.z);
 
 	root.position.sub(center);
-	root.scale.setScalar(maxAxis > 0 ? 5.2 / maxAxis : 1);
+	root.scale.setScalar(maxAxis > 0 ? 5.4 / maxAxis : 1);
 
 	root.traverse((node) => {
 		if (!node.isMesh) {
@@ -354,16 +354,16 @@ function normalizeImportedLaptop(root, texture) {
 	applyScreenTextureToModel(root, texture);
 
 	group.add(root);
-	group.rotation.set(-0.06, -0.44, 0.02);
-	group.position.set(-0.18, -0.02, 0);
-	group.scale.setScalar(0.74);
+	group.rotation.set(-0.04, 0.27, 0.01);
+	group.position.set(0.58, 0.12, 0);
+	group.scale.setScalar(0.81);
 	group.updateMatrixWorld(true);
 
 	const finalBox = new THREE.Box3().setFromObject(group);
 	const finalCenter = finalBox.getCenter(new THREE.Vector3());
 	group.position.sub(finalCenter);
-	group.position.x -= 0.18;
-	group.position.y += 0.1;
+	group.position.x -= 1.05;
+	group.position.y += 0.38;
 
 	return {
 		group,
@@ -423,17 +423,25 @@ function initHomeLaptop() {
 
 	let activeTexture = createLaptopScreenTexture();
 	let model = createHeroLaptop(activeTexture);
-	scene.add(model.group);
+	let baseX = model.group.position.x;
+	let baseY = model.group.position.y;
+	let baseRotationX = model.group.rotation.x;
+	let baseRotationY = model.group.rotation.y;
+	let modelMounted = false;
 
-	const replaceModel = (nextModel) => {
-		scene.remove(model.group);
+	const mountModel = (nextModel) => {
+		if (modelMounted) {
+			scene.remove(model.group);
+		}
 		model = nextModel;
+		baseX = model.group.position.x;
+		baseY = model.group.position.y;
+		baseRotationX = model.group.rotation.x;
+		baseRotationY = model.group.rotation.y;
 		scene.add(model.group);
+		modelMounted = true;
 
-		dragStartRotationX = model.group.rotation.x;
-		dragStartRotationY = model.group.rotation.y;
-		targetRotationX = model.group.rotation.x;
-		targetRotationY = model.group.rotation.y;
+		container.classList.add('is-model-loaded');
 	};
 
 	if (screenUrl) {
@@ -449,38 +457,32 @@ function initHomeLaptop() {
 				if (model.applyScreenTexture) {
 					model.applyScreenTexture(activeTexture);
 				}
-			},
-			undefined,
-			() => {
-				container.classList.add('is-fallback');
 			}
 		);
 	}
 
 	let frame = 0;
-	let isDragging = false;
-	let dragStartX = 0;
-	let dragStartY = 0;
-	let dragStartRotationX = model.group.rotation.x;
-	let dragStartRotationY = model.group.rotation.y;
-	let targetRotationX = model.group.rotation.x;
-	let targetRotationY = model.group.rotation.y;
 
 	if (modelUrl) {
 		loadImportedLaptop(modelUrl, activeTexture)
 			.then((importedModel) => {
-				replaceModel(importedModel);
+				mountModel(importedModel);
+				if (model.applyScreenTexture) {
+					model.applyScreenTexture(activeTexture);
+				}
 				const bounds = new THREE.Box3().setFromObject(importedModel.group);
 				const size = bounds.getSize(new THREE.Vector3());
 				const center = bounds.getCenter(new THREE.Vector3());
 
 				container.dataset.modelSize = size.toArray().map((value) => value.toFixed(3)).join(',');
 				container.dataset.modelCenter = center.toArray().map((value) => value.toFixed(3)).join(',');
-				container.classList.add('is-model-loaded');
 			})
-			.catch(() => {
-				container.classList.add('is-fallback');
+			.catch((error) => {
+				console.error('Nimini hero 3D model failed to load:', error);
+				mountModel(model);
 			});
+	} else {
+		mountModel(model);
 	}
 
 	const resize = () => {
@@ -494,58 +496,20 @@ function initHomeLaptop() {
 	resize();
 	window.addEventListener('resize', resize);
 
-	const startDrag = (event) => {
-		isDragging = true;
-		dragStartX = event.clientX;
-		dragStartY = event.clientY;
-		dragStartRotationX = targetRotationX;
-		dragStartRotationY = targetRotationY;
-		container.classList.add('is-dragging');
-
-		if (container.setPointerCapture) {
-			container.setPointerCapture(event.pointerId);
-		}
-	};
-
-	const drag = (event) => {
-		if (!isDragging) {
-			return;
-		}
-
-		const deltaX = event.clientX - dragStartX;
-		const deltaY = event.clientY - dragStartY;
-
-		targetRotationY = dragStartRotationY + deltaX * 0.007;
-		targetRotationX = THREE.MathUtils.clamp(dragStartRotationX + deltaY * 0.004, -0.28, 0.16);
-	};
-
-	const endDrag = (event) => {
-		if (!isDragging) {
-			return;
-		}
-
-		isDragging = false;
-		container.classList.remove('is-dragging');
-
-		if (container.releasePointerCapture && container.hasPointerCapture(event.pointerId)) {
-			container.releasePointerCapture(event.pointerId);
-		}
-	};
-
-	container.addEventListener('pointerdown', startDrag);
-	window.addEventListener('pointermove', drag);
-	window.addEventListener('pointerup', endDrag);
-	window.addEventListener('pointercancel', endDrag);
+	const mobileHeroQuery = window.matchMedia('(max-width: 767px)');
 
 	const animate = () => {
 		frame = window.requestAnimationFrame(animate);
 
 		const time = performance.now() * 0.001;
-		const idleRotation = isDragging ? 0 : Math.sin(time * 0.7) * 0.018;
+		const mobileOffsetX = mobileHeroQuery.matches ? 0.62 : 0;
+		const idleRotationY = Math.sin(time * 0.34) * 0.115;
+		const idleRotationX = Math.sin(time * 0.28) * 0.014;
 
-		model.group.rotation.x = THREE.MathUtils.lerp(model.group.rotation.x, targetRotationX, 0.14);
-		model.group.rotation.y = THREE.MathUtils.lerp(model.group.rotation.y, targetRotationY + idleRotation, 0.12);
-		model.group.position.y = 0.02 + Math.sin(time * 0.9) * 0.028;
+		model.group.position.x = baseX + mobileOffsetX;
+		model.group.rotation.x = baseRotationX + idleRotationX;
+		model.group.rotation.y = baseRotationY + idleRotationY;
+		model.group.position.y = baseY + Math.sin(time * 0.9) * 0.038;
 
 		renderer.render(scene, camera);
 	};
@@ -590,11 +554,186 @@ function initCarousels() {
 		if (next) {
 			next.addEventListener('click', () => scroll(1));
 		}
+
+		let isDragging = false;
+		let startX = 0;
+		let startScrollLeft = 0;
+		let hasDragged = false;
+
+		track.addEventListener('mousedown', (e) => {
+			isDragging = true;
+			hasDragged = false;
+			startX = e.pageX - track.offsetLeft;
+			startScrollLeft = track.scrollLeft;
+			track.classList.add('is-dragging');
+		});
+
+		window.addEventListener('mousemove', (e) => {
+			if (!isDragging) return;
+			const x = e.pageX - track.offsetLeft;
+			const walk = x - startX;
+			if (Math.abs(walk) > 4) hasDragged = true;
+			track.scrollLeft = startScrollLeft - walk;
+		});
+
+		window.addEventListener('mouseup', () => {
+			if (!isDragging) return;
+			isDragging = false;
+			track.classList.remove('is-dragging');
+		});
+
+		track.addEventListener('click', (e) => {
+			if (hasDragged) e.preventDefault();
+		}, true);
+
+		const autoplayDelay = parseInt(carousel.getAttribute('data-nimini-autoplay'), 10);
+		if (autoplayDelay && autoplayDelay > 0) {
+			let timer = null;
+			let paused = false;
+
+			const atEnd = () => {
+				return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+			};
+
+			const tick = () => {
+				if (paused) return;
+				if (atEnd()) {
+					track.scrollTo({ left: 0, behavior: 'smooth' });
+				} else {
+					scroll(1);
+				}
+			};
+
+			const start = () => {
+				stop();
+				timer = window.setInterval(tick, autoplayDelay);
+			};
+
+			const stop = () => {
+				if (timer) {
+					window.clearInterval(timer);
+					timer = null;
+				}
+			};
+
+			carousel.addEventListener('mouseenter', () => { paused = true; });
+			carousel.addEventListener('mouseleave', () => { paused = false; });
+			carousel.addEventListener('focusin', () => { paused = true; });
+			carousel.addEventListener('focusout', () => { paused = false; });
+			document.addEventListener('visibilitychange', () => {
+				if (document.hidden) stop(); else start();
+			});
+
+			start();
+		}
+	});
+}
+
+function initMobileMenuAccordion() {
+	const menu = document.getElementById('nimini-mobile-menu-items');
+
+	if (!menu || menu.dataset.niminiAccordionInitialized === 'true') {
+		return;
+	}
+
+	menu.dataset.niminiAccordionInitialized = 'true';
+
+	const getExpandableMenuItem = (link) => {
+		const menuItem = link.closest('li');
+
+		if (!menuItem) {
+			return null;
+		}
+
+		const hasChildren = menuItem.classList.contains('menu-item-has-children') || menuItem.classList.contains('page_item_has_children');
+		const submenu = Array.from(menuItem.children).find((child) => child.classList.contains('sub-menu'));
+
+		if (!hasChildren || !submenu) {
+			return null;
+		}
+
+		return menuItem;
+	};
+
+	const parentLinks = menu.querySelectorAll('.menu-item-has-children > a, .page_item_has_children > a');
+
+	parentLinks.forEach((link) => {
+		const menuItem = getExpandableMenuItem(link);
+
+		if (!menuItem) {
+			return;
+		}
+
+		if (
+			menuItem.classList.contains('current-menu-item') ||
+			menuItem.classList.contains('current-menu-ancestor') ||
+			menuItem.classList.contains('current_page_item') ||
+			menuItem.classList.contains('current_page_ancestor')
+		) {
+			menuItem.classList.add('is-submenu-open');
+		}
+
+		link.setAttribute('aria-expanded', menuItem.classList.contains('is-submenu-open') ? 'true' : 'false');
+		link.setAttribute('aria-haspopup', 'true');
+	});
+
+	menu.addEventListener('click', (event) => {
+		const link = event.target instanceof Element ? event.target.closest('a') : null;
+
+		if (!link || !menu.contains(link)) {
+			return;
+		}
+
+		const menuItem = getExpandableMenuItem(link);
+
+		if (!menuItem) {
+			return;
+		}
+
+		event.preventDefault();
+		event.stopPropagation();
+
+		const isOpen = menuItem.classList.toggle('is-submenu-open');
+		link.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+	});
+}
+
+function initMobileMenuOverlay() {
+	const closeButtons = document.querySelectorAll('[data-mobile-menu-close]');
+
+	closeButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const menu = button.closest('.nimini-mobile-menu');
+
+			if (menu) {
+				menu.open = false;
+			}
+		});
+	});
+
+	document.querySelectorAll('.nimini-mobile-menu-contact').forEach((link) => {
+		link.addEventListener('click', () => {
+			const menu = link.closest('.nimini-mobile-menu');
+
+			if (menu) {
+				menu.open = false;
+			}
+		});
 	});
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-	initTypingHero();
-	initHomeLaptop();
-	initCarousels();
+	[
+		initMobileMenuAccordion,
+		initMobileMenuOverlay,
+		initTypingHero,
+		initHomeLaptop,
+		initCarousels,
+	].forEach((initializer) => {
+		try {
+			initializer();
+		} catch (error) {
+			console.error('Nimini initializer failed:', error);
+		}
+	});
 });
