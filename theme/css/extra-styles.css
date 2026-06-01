@@ -4,10 +4,50 @@
 html {
     color-scheme: light;
     scroll-behavior: smooth;
+    scrollbar-color: rgba(99, 10, 151, 0.45) transparent;
+    scrollbar-width: thin;
 }
 
 html.dark {
     color-scheme: dark;
+    scrollbar-color: rgba(163, 109, 190, 0.58) transparent;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0.55rem;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+    background: rgba(99, 10, 151, 0.45);
+    border: 0.14rem solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    min-height: 3rem;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 10, 151, 0.68);
+    background-clip: padding-box;
+}
+
+html.dark::-webkit-scrollbar-thumb,
+html.dark body::-webkit-scrollbar-thumb {
+    background: rgba(163, 109, 190, 0.58);
+    background-clip: padding-box;
+}
+
+html.dark::-webkit-scrollbar-thumb:hover,
+html.dark body::-webkit-scrollbar-thumb:hover {
+    background: rgba(163, 109, 190, 0.78);
+    background-clip: padding-box;
 }
 
 body,
@@ -69,6 +109,12 @@ html.dark .bg-secondary .border-background\/40 {
     flex-direction: row;
 }
 
+#masthead #site-navigation {
+    gap: clamp(1.25rem, 2.4vw, 2.75rem);
+    padding-top: clamp(1.15rem, 2vw, 1.9rem);
+    padding-bottom: clamp(1.15rem, 2vw, 1.9rem);
+}
+
 .nimini-logo,
 .nimini-logo .custom-logo-link {
     display: flex;
@@ -85,6 +131,33 @@ html.dark .bg-secondary .border-background\/40 {
     max-width: none;
     max-height: none;
     object-fit: contain;
+}
+
+@media (max-width: 639px) {
+    #masthead #site-navigation {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+    .nimini-logo,
+    .nimini-logo .custom-logo-link {
+        width: clamp(10.75rem, 48vw, 13.125rem);
+        height: auto;
+        min-height: 3rem;
+    }
+
+    .nimini-logo .custom-logo {
+        width: 100%;
+        height: auto;
+        max-height: 3.6rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    #masthead #site-navigation {
+        padding-right: clamp(6rem, 7vw, 8rem);
+        padding-left: clamp(6rem, 7vw, 8rem);
+    }
 }
 
 .nimini-primary-menu a,
@@ -662,6 +735,83 @@ html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .su
     color: #0E1116;
 }
 
+.nimini-footer-client-logos {
+    padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.nimini-footer-client-logos-heading {
+    color: #fff;
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 clamp(1.5rem, 4vw, 2.75rem);
+    text-align: center;
+}
+
+.dark .nimini-footer-client-logos-heading {
+    color: #0E1116;
+}
+
+.nimini-footer-logo-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.nimini-footer-logo-slider-track {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem 0;
+    scrollbar-width: none;
+    scroll-behavior: auto;
+    cursor: grab;
+}
+
+.nimini-footer-logo-slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.nimini-footer-logo-slider-track.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.nimini-footer-client-logo {
+    display: flex;
+    flex: 0 0 clamp(8rem, 14vw, 13rem);
+    height: clamp(3.75rem, 6vw, 5rem);
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.nimini-footer-client-logo img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    filter: brightness(0) saturate(100%) invert(92%) sepia(19%) saturate(587%) hue-rotate(214deg) brightness(105%) contrast(96%);
+    opacity: 0.88;
+    pointer-events: none;
+    transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.nimini-footer-client-logo:hover img,
+.nimini-footer-client-logo:focus-visible img {
+    filter: none;
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.nimini-footer-client-logo:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.5rem;
+}
+
 .nimini-footer-wrap,
 .nimini-footer-grid,
 .nimini-footer-bottom,
@@ -933,6 +1083,10 @@ html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .su
     width: 100%;
 }
 
+.nimini-filter-btn {
+    text-decoration: none;
+}
+
 .nimini-filter-btn.is-active {
     background: #630A97;
     color: #fff;
@@ -941,6 +1095,66 @@ html.dark body.page-template-esileht-template #masthead .nimini-primary-menu .su
 html.dark .nimini-filter-btn.is-active,
 html.dark .nimini-filter-btn:hover {
     color: #0E1116;
+}
+
+.nimini-project-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.nimini-project-pagination .page-numbers {
+    display: inline-flex;
+    min-width: 3rem;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #630A97;
+    border-radius: 999px;
+    color: #630A97;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.nimini-project-pagination a.page-numbers:hover,
+.nimini-project-pagination a.page-numbers:focus-visible,
+.nimini-project-pagination .page-numbers.current {
+    background: #630A97;
+    color: #fff;
+    outline: none;
+}
+
+html.dark .nimini-project-pagination a.page-numbers:hover,
+html.dark .nimini-project-pagination a.page-numbers:focus-visible,
+html.dark .nimini-project-pagination .page-numbers.current {
+    color: #0E1116;
+}
+
+.nimini-project-pagination .page-numbers.dots {
+    min-width: auto;
+    border-color: transparent;
+    color: #630A97;
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+}
+
+@media (max-width: 640px) {
+    .nimini-project-pagination {
+        gap: 0.5rem;
+    }
+
+    .nimini-project-pagination .page-numbers {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        font-size: 0.95rem;
+        padding: 0.7rem 0.9rem;
+    }
 }
 
 .nimini-project-slide:hover {
@@ -1687,6 +1901,253 @@ html.dark .nimini-project-card-cta,
 html.dark .nimini-project-card-cta:hover,
 html.dark .nimini-project-card-cta:focus-visible {
     color: #0E1116;
+}
+
+html.nimini-project-modal-open {
+    overflow: hidden;
+}
+
+.nimini-project-modal {
+    width: min(92vw, 980px);
+    max-width: 980px;
+    max-height: calc(100dvh - 2rem);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: visible;
+    padding: 0;
+}
+
+.nimini-project-modal::backdrop {
+    background: rgba(14, 17, 22, 0.68);
+    backdrop-filter: blur(2px);
+}
+
+.nimini-project-modal__frame {
+    position: relative;
+    max-height: calc(100dvh - 2rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #A36DBE;
+    border-radius: clamp(1.5rem, 3vw, 2.25rem);
+    clip-path: inset(0 round clamp(1.5rem, 3vw, 2.25rem));
+    box-shadow: 0 34px 90px rgba(14, 17, 22, 0.38);
+    color: #fff;
+    padding: clamp(4.5rem, 6vw, 5.5rem) clamp(1.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 5rem);
+    scrollbar-color: rgba(255, 255, 255, 0.58) transparent;
+    scrollbar-width: thin;
+}
+
+html.dark .nimini-project-modal__frame {
+    color: #0E1116;
+    scrollbar-color: rgba(14, 17, 22, 0.48) transparent;
+}
+
+.nimini-project-modal__frame::-webkit-scrollbar {
+    width: 0.55rem;
+}
+
+.nimini-project-modal__frame::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: clamp(4.75rem, 8vw, 6.5rem);
+}
+
+.nimini-project-modal__frame::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.58);
+    border: 0.14rem solid #A36DBE;
+    border-radius: 999px;
+    min-height: 3rem;
+}
+
+.nimini-project-modal__frame::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+html.dark .nimini-project-modal__frame::-webkit-scrollbar-thumb {
+    background: rgba(14, 17, 22, 0.48);
+}
+
+html.dark .nimini-project-modal__frame::-webkit-scrollbar-thumb:hover {
+    background: rgba(14, 17, 22, 0.68);
+}
+
+.nimini-project-modal__close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: currentColor;
+    cursor: pointer;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    padding: 0;
+}
+
+.nimini-project-modal__close:focus,
+.nimini-project-modal__close:focus-visible {
+    outline: none;
+}
+
+.nimini-project-modal__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.nimini-project-modal__header {
+    width: min(100%, 760px);
+    text-align: center;
+}
+
+.nimini-project-modal__title {
+    color: currentColor;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0 0 1.25rem;
+    text-transform: uppercase;
+}
+
+.nimini-project-modal__description {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.65;
+    text-align: justify;
+    text-align-last: center;
+}
+
+.nimini-project-modal__description p {
+    margin: 0;
+}
+
+.nimini-project-modal__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
+}
+
+.nimini-project-modal__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    padding: 0.85rem 1.6rem;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+html.dark .nimini-project-modal__cta {
+    border-color: #0E1116;
+    color: #0E1116;
+}
+
+.nimini-project-modal__cta:hover,
+.nimini-project-modal__cta:focus-visible {
+    background: #fff;
+    color: #A36DBE;
+    outline: none;
+}
+
+html.dark .nimini-project-modal__cta:hover,
+html.dark .nimini-project-modal__cta:focus-visible {
+    background: #0E1116;
+    color: #A36DBE;
+}
+
+.nimini-project-modal__services {
+    width: min(100%, 760px);
+}
+
+.nimini-project-modal__services h3 {
+    color: currentColor;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0 0 0.9rem;
+}
+
+.nimini-project-modal__services ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nimini-project-modal__services li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.nimini-project-modal__services li::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+.nimini-project-modal__screenshot {
+    width: min(100%, 760px);
+    margin: 0;
+}
+
+.nimini-project-modal__screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    box-shadow: 0 28px 72px rgba(99, 10, 151, 0.48);
+}
+
+.nimini-project-modal__placeholder {
+    width: min(100%, 760px);
+    border: 2px dashed currentColor;
+    color: currentColor;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .nimini-project-modal {
+        width: calc(100vw - 1rem);
+        max-height: calc(100dvh - 1rem);
+    }
+
+    .nimini-project-modal__frame {
+        max-height: calc(100dvh - 1rem);
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+    }
+
+    .nimini-project-modal__description {
+        text-align: left;
+        text-align-last: auto;
+    }
+
+    .nimini-project-modal__services ul {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Phone only — no desktop */

@@ -245,11 +245,16 @@ add_action( 'widgets_init', 'nimini_custom_widgets_init' );
 function nimini_custom_scripts() {
 	wp_enqueue_style( 'nimini-custom-style', get_stylesheet_uri(), array(), NIMINI_CUSTOM_VERSION );
 
-	if ( is_front_page() || is_page_template( 'esileht-template.php' ) ) {
-		$homepage_script_path = get_template_directory() . '/js/script.min.js';
-		$homepage_script_version = file_exists( $homepage_script_path ) ? filemtime( $homepage_script_path ) : NIMINI_CUSTOM_VERSION;
+	$footer_slider_script_path    = get_template_directory() . '/js/footer-logo-slider.js';
+	$footer_slider_script_version = file_exists( $footer_slider_script_path ) ? filemtime( $footer_slider_script_path ) : NIMINI_CUSTOM_VERSION;
 
-		wp_enqueue_script( 'nimini-custom-script', get_template_directory_uri() . '/js/script.min.js', array(), $homepage_script_version, true );
+	wp_enqueue_script( 'nimini-footer-logo-slider', get_template_directory_uri() . '/js/footer-logo-slider.js', array(), $footer_slider_script_version, true );
+
+	if ( is_front_page() || is_page_template( array( 'esileht-template.php', 'projektid-template.php' ) ) ) {
+		$theme_script_path    = get_template_directory() . '/js/script.min.js';
+		$theme_script_version = file_exists( $theme_script_path ) ? filemtime( $theme_script_path ) : NIMINI_CUSTOM_VERSION;
+
+		wp_enqueue_script( 'nimini-custom-script', get_template_directory_uri() . '/js/script.min.js', array(), $theme_script_version, true );
 	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {

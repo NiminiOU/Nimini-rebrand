@@ -503,8 +503,8 @@ function initHomeLaptop() {
 
 		const time = performance.now() * 0.001;
 		const mobileOffsetX = mobileHeroQuery.matches ? 0.62 : 0;
-		const idleRotationY = Math.sin(time * 0.34) * 0.115;
-		const idleRotationX = Math.sin(time * 0.28) * 0.014;
+		const idleRotationY = Math.sin(time * 0.34) * 0.18;
+		const idleRotationX = Math.sin(time * 0.28) * 0.022;
 
 		model.group.position.x = baseX + mobileOffsetX;
 		model.group.rotation.x = baseRotationX + idleRotationX;
@@ -722,10 +722,194 @@ function initMobileMenuOverlay() {
 	});
 }
 
+function initProjectModals() {
+	const dialog = document.querySelector('[data-nimini-project-modal]');
+
+	if (typeof HTMLDialogElement === 'undefined' || !(dialog instanceof HTMLDialogElement) || typeof dialog.showModal !== 'function') {
+		return;
+	}
+
+	const content = dialog.querySelector('[data-nimini-project-modal-content]');
+	const closeButton = dialog.querySelector('[data-nimini-project-modal-close]');
+	let lastActiveElement = null;
+	let activeProjectSlug = '';
+	let shouldUpdateUrlOnClose = true;
+
+	if (!content) {
+		return;
+	}
+
+	const projectParam = 'project';
+
+	const getProjectSlugFromUrl = () => {
+		try {
+			return new URL(window.location.href).searchParams.get(projectParam) || '';
+		} catch (error) {
+			return '';
+		}
+	};
+
+	const setProjectSlugInUrl = (slug, replace = false) => {
+		if (!window.history || typeof window.history.pushState !== 'function') {
+			return;
+		}
+
+		try {
+			const url = new URL(window.location.href);
+
+			if (slug) {
+				url.searchParams.set(projectParam, slug);
+			} else {
+				url.searchParams.delete(projectParam);
+			}
+
+			const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+			const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+			if (nextUrl === currentUrl) {
+				return;
+			}
+
+			const historyMethod = replace ? 'replaceState' : 'pushState';
+			window.history[historyMethod]({ niminiProject: slug || null }, '', nextUrl);
+		} catch (error) {
+			// Keep the modal usable if URL parsing is blocked for any reason.
+		}
+	};
+
+	const getTriggerBySlug = (slug) => {
+		if (!slug) {
+			return null;
+		}
+
+		return Array.from(document.querySelectorAll('[data-nimini-project-modal-trigger]')).find((trigger) => {
+			return trigger.getAttribute('data-project-slug') === slug;
+		});
+	};
+
+	const closeDialog = (updateUrl = true) => {
+		shouldUpdateUrlOnClose = updateUrl;
+
+		if (dialog.open) {
+			dialog.close();
+		}
+	};
+
+	const clearDialog = () => {
+		if (shouldUpdateUrlOnClose && activeProjectSlug && getProjectSlugFromUrl() === activeProjectSlug) {
+			setProjectSlugInUrl('', true);
+		}
+
+		content.replaceChildren();
+		document.documentElement.classList.remove('nimini-project-modal-open');
+
+		if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
+			lastActiveElement.focus({ preventScroll: true });
+		}
+
+		lastActiveElement = null;
+		activeProjectSlug = '';
+		shouldUpdateUrlOnClose = true;
+	};
+
+	const openProjectModal = (trigger, updateUrl = true) => {
+		const templateId = trigger.getAttribute('data-modal-template');
+		const template = templateId ? document.getElementById(templateId) : null;
+
+		if (!(template instanceof HTMLTemplateElement)) {
+			return false;
+		}
+
+		lastActiveElement = trigger;
+		activeProjectSlug = trigger.getAttribute('data-project-slug') || '';
+		content.replaceChildren(template.content.cloneNode(true));
+
+		const title = content.querySelector('[id^="nimini-project-modal-title-"]');
+
+		if (title) {
+			dialog.setAttribute('aria-labelledby', title.id);
+		} else {
+			dialog.removeAttribute('aria-labelledby');
+		}
+
+		if (updateUrl && activeProjectSlug) {
+			setProjectSlugInUrl(activeProjectSlug);
+		}
+
+		document.documentElement.classList.add('nimini-project-modal-open');
+
+		if (!dialog.open) {
+			dialog.showModal();
+		}
+
+		if (closeButton) {
+			closeButton.focus({ preventScroll: true });
+		}
+
+		return true;
+	};
+
+	document.addEventListener('click', (event) => {
+		if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+			return;
+		}
+
+		const trigger = event.target instanceof Element ? event.target.closest('[data-nimini-project-modal-trigger]') : null;
+
+		if (!trigger) {
+			return;
+		}
+
+		if (openProjectModal(trigger)) {
+			event.preventDefault();
+		}
+	});
+
+	dialog.addEventListener('click', (event) => {
+		if (event.target === dialog) {
+			closeDialog();
+			return;
+		}
+
+		const closeTrigger = event.target instanceof Element ? event.target.closest('[data-nimini-project-modal-close]') : null;
+
+		if (closeTrigger) {
+			event.preventDefault();
+			closeDialog();
+		}
+	});
+
+	dialog.addEventListener('close', clearDialog);
+
+	window.addEventListener('popstate', () => {
+		const projectSlug = getProjectSlugFromUrl();
+		const trigger = getTriggerBySlug(projectSlug);
+
+		if (trigger) {
+			openProjectModal(trigger, false);
+			return;
+		}
+
+		if (dialog.open) {
+			closeDialog(false);
+		}
+	});
+
+	const initialProjectSlug = getProjectSlugFromUrl();
+	const initialTrigger = getTriggerBySlug(initialProjectSlug);
+
+	if (initialTrigger) {
+		window.requestAnimationFrame(() => {
+			openProjectModal(initialTrigger, false);
+		});
+	}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 	[
 		initMobileMenuAccordion,
 		initMobileMenuOverlay,
+		initProjectModals,
 		initTypingHero,
 		initHomeLaptop,
 		initCarousels,

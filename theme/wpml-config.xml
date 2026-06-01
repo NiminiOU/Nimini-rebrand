@@ -8,8 +8,13 @@
 	<custom-fields>
 		<custom-field action="translate">projekti_nimi</custom-field>
 		<custom-field action="translate">projekti_kirjeldus</custom-field>
+		<custom-field action="translate">projekti_popup_pealkiri</custom-field>
+		<custom-field action="translate">projekti_popup_kirjeldus</custom-field>
+		<custom-field action="translate">projekti_popup_cta_tekst</custom-field>
+		<custom-field action="translate">projekti_popup_url</custom-field>
 		<custom-field action="copy" type="post-ids" sub-type="attachment">projekti_mobiil_screenshot</custom-field>
 		<custom-field action="copy" type="post-ids" sub-type="attachment">projekti_desktop_screenshot</custom-field>
+		<custom-field action="copy" type="post-ids" sub-type="attachment">projekti_fullpage_screenshot</custom-field>
 
 		<custom-field action="translate">teenuse_nimi</custom-field>
 		<custom-field action="translate">teenuse_kirjeldus</custom-field>
